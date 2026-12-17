@@ -1,0 +1,8 @@
+/* Ingångsfil för Stinget Report – laddar delmodulerna i rätt kaskadordning */
+@import './base.css';
+@import './tables.css';
+@import './components.css';
+@import './layouts.css';
+@import './responsive.css';
+@import './map.css';
+@import './shell.css';

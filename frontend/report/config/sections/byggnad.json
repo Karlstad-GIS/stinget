@@ -1,0 +1,65 @@
+{
+  "name": "byggnad",
+  "title": "Byggnader",
+  "service": "byggnad",
+  "layout": "split",
+  "arrayLayout": "inspector",
+  "titleTemplate": "Byggnad {byggnadsattribut.husnummer} {byggnadsattribut.byggnadsnamn}",
+  "arrayTitle": "Byggnad",
+  "expandable": false,
+  "groups": [
+    {
+      "pane": "main",
+      "title": "Byggnadsfakta",
+      "expandable": false,
+      "tableLayout": "grid",
+      "columns": 2,
+      "fields": [
+        { "key": "byggnadsattribut.husnummer", "title": "Husnummer" },
+        { "key": "byggnadsattribut.byggnadsnamn", "title": "Byggnadsnamn", "hideIfEmpty": true },
+        { "key": "byggnadsattribut.huvudbyggnad", "title": "Huvudbyggnad", "type": "boolean" },
+        { "key": "byggnadsattribut.nybyggnadsar", "title": "Nybyggnadsår", "type": "text", "hideIfEmpty": true },
+        { "key": "byggnadsattribut.tillbyggnadsar", "title": "Tillbyggnadsår", "type": "text", "hideIfEmpty": true },
+        { "key": "byggnadsattribut.vardear", "title": "Värdeår", "type": "text", "hideIfEmpty": true },
+        { "key": "byggnadsattribut.vaningsplan", "title": "Våningsplan", "hideIfEmpty": true },
+        { "key": "byggnadsattribut.boarea", "title": "Boarea", "type": "area", "hideIfEmpty": true }
+      ],
+      "groups": [
+        {
+          "title": "Byggnadsändamål",
+          "type": "array",
+          "key": "byggnadsandamal",
+          "arrayLayout": "table",
+          "expanded": true,
+          "expandable": false,
+          "fields": [
+            { "key": "andamal", "title": "Ändamål" },
+            { "key": "typ", "title": "Typ", "hideIfEmpty": true },
+            { "key": "huvudandamal", "title": "Huvudändamål", "type": "boolean" },
+            { "key": "totalBoarea", "title": "Total boarea", "type": "area", "hideIfEmpty": true },
+            { "key": "osakertAndamal", "title": "Osäkert ändamål", "type": "boolean", "hideIfEmpty": true }
+          ]
+        },
+        {
+          "title": "Kopplade adresser",
+          "type": "array",
+          "key": "belagenhetsadressreferens",
+          "arrayLayout": "table",
+          "expandable": true,
+          "expanded": false,
+          "hideIfEmpty": true,
+          "fields": [
+            { "key": "beteckning", "title": "Adress", "hideIfEmpty": true }
+          ]
+        }
+      ]
+    },
+    {
+      "pane": "sidebar",
+      "type": "map",
+      "title": "Byggnadens läge",
+      "expandable": false,
+      "height": 260
+    }
+  ]
+}

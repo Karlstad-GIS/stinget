@@ -1,0 +1,217 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://stinget.se/schemas/iipax.response.schema.json",
+  "title": "Arkivhandlingar",
+  "description": "Svaret från tjänsten 'iipax' (ärenden och handlingar ur iipax archive för en fastighet). Följer samma konvention som övriga tjänster: ett objekt med tjänstenamnet som nyckel, status, source, records och antal_*. Inga interna arkiv-Id:n exponeras; nedladdning sker via signerade länkar mot backend.",
+  "type": "object",
+  "properties": {
+    "iipax": { "$ref": "#/definitions/Iipax" }
+  },
+  "required": ["iipax"],
+  "additionalProperties": false,
+  "definitions": {
+    "Iipax": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["success", "not_found", "restricted", "error"],
+          "description": "success: uppslaget lyckades (records kan ändå vara tom). not_found: objektet kunde inte översättas till en beteckning. restricted: användaren saknar behörighet till tjänsten (records är då tom). error: arkivet svarade inte eller gav fel, se message."
+        },
+        "source": {
+          "type": "string",
+          "const": "iipax archive",
+          "description": "Källsystem."
+        },
+        "message": {
+          "type": "string",
+          "description": "Läsbar förklaring, sätts vid status restricted, not_found och error."
+        },
+        "fastighet": {
+          "$ref": "#/definitions/Fastighet"
+        },
+        "hamtad": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Tidpunkt då uppslaget gjordes mot arkivet (ISO 8601, UTC). Visar hur färsk datan är om svaret cachas."
+        },
+        "antal_arenden": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Antal ärenden i records."
+        },
+        "antal_arenden_totalt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Totalt antal träffar i arkivet. Är större än antal_arenden om svaret begränsats."
+        },
+        "antal_handlingar": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Totalt antal handlingar över alla ärenden i records."
+        },
+        "records_status": {
+          "type": "string",
+          "const": "restricted",
+          "description": "Sätts när användaren får se att tjänsten finns men inte detaljerna (samma mönster som befolkning och fastighet)."
+        },
+        "records_message": {
+          "type": "string",
+          "description": "Förklaring som hör till records_status."
+        },
+        "records": {
+          "type": "array",
+          "description": "Bygglovsärenden på fastigheten, sorterade på senaste besluts-/registreringsdatum först. Ärenden utan datum kommer sist.",
+          "items": { "$ref": "#/definitions/Arende" }
+        }
+      },
+      "required": ["status", "source", "records"],
+      "additionalProperties": false
+    },
+    "Fastighet": {
+      "type": "object",
+      "description": "Fastigheten uppslaget gäller.",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "description": "Fastighets-UUID som skickades in."
+        },
+        "beteckning": {
+          "type": ["string", "null"],
+          "description": "Fastighetsbeteckning som användes för sökningen i arkivet. Null om UUID inte kunde översättas."
+        }
+      },
+      "required": ["uuid", "beteckning"],
+      "additionalProperties": false
+    },
+    "Arende": {
+      "type": "object",
+      "description": "Ett bygglovsärende (arkivets objekttyp building_case).",
+      "properties": {
+        "diarienummer": {
+          "type": "string",
+          "description": "Ärendets unika beteckning (display_name). Format varierar mellan ärenden, t.ex. 'B 2014-001211' och '2014-1211-363118', och ska behandlas som en ogenomskinlig sträng."
+        },
+        "arendemening": {
+          "type": ["string", "null"],
+          "description": "Ärendemening (case_sentence), t.ex. 'Bygglov för tillbyggnad av enbostadshus'. Blanksteg i slutet är borttagna."
+        },
+        "arendetyp": {
+          "type": ["string", "null"],
+          "description": "Ärendetyp (case_type), t.ex. 'Bygglovsavdelningen'."
+        },
+        "arendestatus": {
+          "type": ["string", "null"],
+          "description": "Ärendestatus (case_status)."
+        },
+        "registreringsdatum": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Registreringsdatum (case_start_date). Null när arkivet saknar datum (arkivets platshållare 1900-01-01 är omvandlad till null)."
+        },
+        "beslutsdatum": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Beslutsdatum (decision_date)."
+        },
+        "avslutsdatum": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Avslutsdatum (case_end_date)."
+        },
+        "fastighetsbeteckning": {
+          "type": ["string", "null"],
+          "description": "Fastighetsbeteckning enligt arkivet (property_name), utan avslutande blanksteg. Kan skilja sig från fastighet.beteckning (stavning, alternativ beteckning)."
+        },
+        "adress": {
+          "type": ["string", "null"],
+          "description": "Belägenhetsadress (location_address)."
+        },
+        "handlaggare": {
+          "type": ["string", "null"],
+          "description": "Handläggare (case_administrator). Personuppgift: fältet tas bort ur svaret för användare utan rätt grupp (gatingRules), så frontend får inte förutsätta att det finns."
+        },
+        "antal_handlingar": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Antal handlingar i ärendet."
+        },
+        "handlingar": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Handling" }
+        }
+      },
+      "required": ["diarienummer", "antal_handlingar", "handlingar"],
+      "additionalProperties": false
+    },
+    "Handling": {
+      "type": "object",
+      "description": "En handling i ett ärende (arkivets objekttyp building_record).",
+      "properties": {
+        "beteckning": {
+          "type": "string",
+          "description": "Handlingens identitet i arkivet (display_name, 'Arkivobjektid'), t.ex. '815191   Slutbesked'. Blanksteg i mitten är oförändrade, utkanterna är trimmade."
+        },
+        "rubrik": {
+          "type": "string",
+          "description": "Text att visa som rubrik. Backend väljer första icke-tomma av record_title, description och beteckning, eftersom record_title ofta är tom."
+        },
+        "typ": {
+          "type": ["string", "null"],
+          "description": "Handlingstyp (record_type). Null när arkivet saknar den."
+        },
+        "beskrivning": {
+          "type": ["string", "null"],
+          "description": "Beskrivning (description)."
+        },
+        "datum": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Händelsedatum (record_date). Är null för många handlingar, särskilt äldre eller migrerade, så frontend ska dölja tomma datum."
+        },
+        "status": {
+          "type": ["string", "null"],
+          "description": "Handlingsstatus (record_direction)."
+        },
+        "filer": {
+          "type": "array",
+          "description": "Filer som hör till handlingen. Oftast en, men kan vara flera eller ingen.",
+          "items": { "$ref": "#/definitions/Fil" }
+        }
+      },
+      "required": ["beteckning", "rubrik", "filer"],
+      "additionalProperties": false
+    },
+    "Fil": {
+      "type": "object",
+      "description": "En fil (arkivets objekttyp lta_file).",
+      "properties": {
+        "filnamn": {
+          "type": "string",
+          "description": "Filnamn (display_name), t.ex. 'Slutbesked_Bygglov.pdf'."
+        },
+        "filformat": {
+          "type": ["string", "null"],
+          "description": "Filändelse i gemener utan punkt (från file_extension), t.ex. 'pdf'."
+        },
+        "storlek": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Filstorlek i byte (length). Frontend formaterar till KB/MB."
+        },
+        "download_url": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Relativ länk till backendens nedladdningsroute med en signerad, tidsbegränsad token. Innehåller aldrig arkivets Id eller adress. Länken öppnas direkt (<a href>) och kräver ingen Authorization-header."
+        },
+        "giltig_till": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Tidpunkt då download_url slutar fungera (ISO 8601, UTC). Efter det måste uppslaget göras om för att få en ny länk. Det är den signerade tokenens livslängd, inte arkivets."
+        }
+      },
+      "required": ["filnamn", "download_url", "giltig_till"],
+      "additionalProperties": false
+    }
+  }
+}

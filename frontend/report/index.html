@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapport</title>
+    <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="./vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="./vendor/ol/ol.css">
+  <link rel="stylesheet" href="./css/report.css">
+  <script src="./vendor/ol/ol.js"></script>
+  <script src="./vendor/proj4/proj4.js"></script>
+  <link rel="stylesheet" href="./css/report-print.css">
+</head>
+<body class="page-cockpit style-compact" data-layout="list">
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-orb">
+          <i class="fa-solid fa-map logo-icon"></i>
+        </div>
+        <div class="brand-text">
+          <h1 id="brand-title">Rapport</h1>
+          <span id="brand-sub"></span>
+        </div>
+      </div>
+      
+      <div class="telemetry">
+        <button id="layout-toggle" class="layout-toggle-btn" aria-label="Växla Flikar/Lista">
+          <i class="fa-solid fa-table-columns"></i>
+          <span id="layout-toggle-text">Flikar</span>
+        </button>
+
+        <button id="print-btn" class="theme-toggle-btn" aria-label="Skriv ut / Spara som PDF" title="Skriv ut / Spara som PDF">
+          <i class="fa-solid fa-print"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-grid-layout">
+      
+      <aside class="sidebar-nav-panel" id="sidebar-nav-panel">
+        <button class="sidebar-nav-header" id="sidebar-nav-header-btn" type="button" aria-expanded="true">
+          <div class="sidebar-nav-title">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Sektioner (<span id="nav-count-badge">0</span>)</span>
+          </div>
+          <i class="fa-solid fa-chevron-down sidebar-chevron"></i>
+        </button>
+        <div class="sidebar-search-box">
+          <div class="sidebar-search-field">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="report-filter-input" placeholder="Sök i rapport..." aria-label="Sök och filtrera rapport">
+          </div>
+        </div>
+        <div id="sidebar-nav-container" class="sidebar-nav-body"></div>
+      </aside>
+
+      <main class="main-content-panel">
+        <div id="container">
+          <div class="print-header" id="report-print-header">
+            <div class="print-header-brand">
+              <div class="print-header-title" id="print-title"></div>
+              <div class="print-header-sub" id="print-sub"></div>
+            </div>
+            <div class="print-header-meta">
+              <div class="print-header-prop" id="print-prop-name">Fastighet: -</div>
+              <div class="print-header-date" id="print-timestamp">Utskriven: -</div>
+            </div>
+          </div>
+
+          <div id="output"></div>
+        </div>
+      </main>
+
+      <aside class="portal-quickfacts-rail" id="portal-quickfacts-rail">
+        <div class="quickfacts-header">
+          <i class="fa-solid fa-bolt quickfacts-icon"></i>
+          <span>Snabböversikt</span>
+        </div>
+        <div class="quickfacts-kpis" id="quickfacts-kpi-container">
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script type="module" src="./js/report/app.js"></script>
+</body>
+</html>

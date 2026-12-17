@@ -1,0 +1,182 @@
+{
+  "template": {
+    "title": "Demorapport",
+    "pageLayout": "page-3col",
+    "defaultStyle": "style-structured",
+    "settings": {
+      "brandTitle": "STINGET",
+      "brandSubtitle": "Fastighetsrapport (Demo)",
+      "printTitle": "FASTIGHETSRAPPORT – DEMO",
+      "printSubtitle": "Exempelkommun • Samhällsbyggnad",
+      "entityParam": "fastighet",
+      "entityLabel": "Fastighet",
+      "quickFilter": true,
+      "startView": "list",
+      "map": {
+        "projectionCode": "EPSG:3006",
+        "dataProjection": "EPSG:3006",
+        "background": "osm",
+        "zoom": 16
+      },
+      "quickFacts": [
+        {
+          "title": "Fastighet",
+          "expression": "{{fastighetsamfallighet.features.0.properties.fastighetsattribut.trakt}} {{fastighetsamfallighet.features.0.properties.fastighetsattribut.block}}:{{fastighetsamfallighet.features.0.properties.fastighetsattribut.enhet}}",
+          "copyable": true
+        },
+        {
+          "title": "Total areal",
+          "expression": "{{fastighetsamfallighet.features.0.properties.fastighetsattribut.totalareal}} m²"
+        },
+        {
+          "title": "Byggnader",
+          "expression": "{{byggnad.features.length}} st"
+        },
+        {
+          "title": "Lägenheter",
+          "expression": "{{lagenhet.antal_lagenheter}} st"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "name": "overview",
+        "title": "Översikt",
+        "icon": "fa-solid fa-house",
+        "groups": [
+          {
+            "title": "Nyckeltal",
+            "type": "kpi",
+            "items": [
+              {
+                "title": "Total areal",
+                "expression": "{{ fastighetsamfallighet.features.0.properties.fastighetsattribut.totalareal }}",
+                "unit": "m²",
+                "variant": "blue"
+              },
+              {
+                "title": "Byggnader",
+                "expression": "{{ byggnad.features.length }}",
+                "unit": "st",
+                "variant": "teal"
+              },
+              {
+                "title": "Lägenheter",
+                "expression": "{{ lagenhet.antal_lagenheter }}",
+                "unit": "st",
+                "variant": "green"
+              }
+            ]
+          },
+          {
+            "title": "Basfakta",
+            "service": "fastighetsamfallighet",
+            "path": "features.0.properties.fastighetsattribut",
+            "fields": [
+              { "key": "trakt", "title": "Trakt" },
+              { "key": "block", "title": "Block" },
+              { "key": "enhet", "title": "Enhet" },
+              { "key": "totalareal", "title": "Total areal (m²)" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "byggnad",
+        "title": "Byggnader",
+        "icon": "fa-solid fa-building",
+        "service": "byggnad",
+        "groups": [
+          {
+            "title": "Byggnadsförteckning",
+            "path": "features",
+            "fields": [
+              { "key": "properties.byggnadsattribut.huvudbyggnad", "title": "Huvudbyggnad" },
+              { "key": "properties.byggnadsattribut.nybyggnadsar", "title": "Byggnadsår" },
+              { "key": "properties.byggnadsandamal.0.andamalstyp", "title": "Ändamål" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lagenhet",
+        "title": "Lägenheter",
+        "icon": "fa-solid fa-door-open",
+        "service": "lagenhet",
+        "groups": [
+          {
+            "title": "Sammanfattning per byggnad",
+            "path": "per_byggnad",
+            "fields": [
+              { "key": "byggnad_uuid", "title": "Byggnads-UUID" },
+              { "key": "antal", "title": "Antal lägenheter" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "data": {
+    "fastighetsamfallighet": {
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "fastighetsattribut": {
+              "trakt": "EXEMPELSTADEN",
+              "block": "1",
+              "enhet": "42",
+              "totalareal": 1450
+            }
+          }
+        }
+      ]
+    },
+    "byggnad": {
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "objektidentitet": "00000000-0000-0000-0000-000000000001",
+            "byggnadsattribut": {
+              "huvudbyggnad": "Ja",
+              "nybyggnadsar": 1984
+            },
+            "byggnadsandamal": [
+              { "andamalstyp": "Flerbostadshus" }
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "objektidentitet": "00000000-0000-0000-0000-000000000002",
+            "byggnadsattribut": {
+              "huvudbyggnad": "Nej",
+              "nybyggnadsar": 1995
+            },
+            "byggnadsandamal": [
+              { "andamalstyp": "Komplementbyggnad" }
+            ]
+          }
+        }
+      ]
+    },
+    "lagenhet": {
+      "status": "success",
+      "source": "FB Lagenhet",
+      "antal_lagenheter": 6,
+      "per_typ": {
+        "Vanlig bostad": 6
+      },
+      "per_byggnad": [
+        {
+          "byggnad_uuid": "00000000-0000-0000-0000-000000000001",
+          "antal": 6,
+          "per_typ": { "Vanlig bostad": 6 }
+        }
+      ],
+      "records": []
+    }
+  }
+}

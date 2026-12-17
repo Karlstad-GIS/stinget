@@ -1,0 +1,15 @@
+{
+  "serviceAccess": {
+    "requiredGroup": "*",
+    "message": "[Åtkomst Begränsad: Kräver att du är inloggad]"
+  },
+  "detailedAccess": {
+    "requiredGroup": ["GROUP_LAGENHET", "GROUP_ADMIN"],
+    "message": "[Åtkomst Begränsad: Kräver behörighet för lägenhetsregister]"
+  },
+  "exportAccess": {
+    "requiredGroup": ["GROUP_LAGENHET", "GROUP_ADMIN"],
+    "message": "[Åtkomst Begränsad: Du saknar behörighet att exportera lägenhetsuppgifter]"
+  },
+  "gatingRules": []
+}

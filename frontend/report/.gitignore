@@ -1,0 +1,9 @@
+# Lokala konfigurationsfiler (använd *.example.* som mall)
+config/report.js
+config/templates.json
+config-local/
+
+# OS & temporära filer
+.DS_Store
+Thumbs.db
+*.log

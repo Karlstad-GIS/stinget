@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Byggnad + Lägenhet – API-svar",
+  "description": "Svaret från mashup-tjänsten 'byggnadLagenhet' som slår samman byggnader (Lantmäteriet Direkt) med lägenhetssammanfattning per byggnad (FB FIR).",
+  "type": "object",
+  "properties": {
+    "byggnadLagenhet": {
+      "$ref": "#/definitions/byggnadLagenhetResponse"
+    }
+  },
+  "required": ["byggnadLagenhet"],
+  "additionalProperties": false,
+  "definitions": {
+    "typFordelning": {
+      "type": "object",
+      "title": "Fördelning per lägenhetstyp",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "byggnadLagenheterBlock": {
+      "oneOf": [
+        {
+          "type": "object",
+          "title": "Lägenhetssammanfattning för byggnaden",
+          "properties": {
+            "antal": {
+              "type": "integer",
+              "minimum": 0,
+              "title": "Antal lägenheter"
+            },
+            "per_typ": {
+              "$ref": "#/definitions/typFordelning"
+            }
+          },
+          "required": ["antal", "per_typ"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "title": "Begränsad åtkomst till lägenheter",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["restricted"],
+              "title": "Status"
+            },
+            "message": {
+              "type": "string",
+              "title": "Meddelande"
+            }
+          },
+          "required": ["status", "message"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "byggnadFeature": {
+      "type": "object",
+      "title": "Byggnad (GeoJSON Feature)",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["Feature"]
+        },
+        "id": {
+          "type": ["string", "number"]
+        },
+        "geometry": {
+          "type": ["object", "null"]
+        },
+        "properties": {
+          "type": "object",
+          "properties": {
+            "objektidentitet": {
+              "type": "string",
+              "title": "Byggnadens objektidentitet (UUID)"
+            },
+            "lagenheter": {
+              "$ref": "#/definitions/byggnadLagenheterBlock"
+            }
+          },
+          "required": ["lagenheter"],
+          "additionalProperties": true
+        }
+      },
+      "required": ["properties"],
+      "additionalProperties": true
+    },
+    "byggnadLagenhetResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["success", "restricted"],
+          "title": "Status"
+        },
+        "message": {
+          "type": "string",
+          "title": "Meddelande vid begränsad åtkomst till byggnader"
+        },
+        "antal_byggnader": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Antal byggnader på fastigheten"
+        },
+        "antal_lagenheter": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Totalt antal lägenheter på fastigheten"
+        },
+        "lagenheter_per_typ": {
+          "$ref": "#/definitions/typFordelning"
+        },
+        "lagenhet_status": {
+          "type": "string",
+          "enum": ["restricted"],
+          "title": "Status när lägenhetsregistret är begränsat"
+        },
+        "lagenhet_message": {
+          "type": "string",
+          "title": "Meddelande när lägenhetsregistret är begränsat"
+        },
+        "features": {
+          "type": "array",
+          "title": "Byggnader berikade med lägenhetsinformation",
+          "items": {
+            "$ref": "#/definitions/byggnadFeature"
+          }
+        }
+      },
+      "required": ["status", "antal_byggnader", "features"]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+	"name": "page_iipax",
+	"title": "Arkivhandlingar",
+	"service": "iipax",
+	"groups": [
+		{
+			"title": "Ärenden",
+			"showTitle": false,
+			"fields": [
+				{
+					"key": "antal_arenden",
+					"title": "Antal ärenden"
+				},
+				{
+					"key": "antal_handlingar",
+					"title": "Antal handlingar"
+				},
+				"___antal_arenden_totalt",
+				"___antal_handlingar",
+				"___fastighet",
+				"___fastighet.beteckning",
+				"___fastighet.uuid",
+				"___hamtad",
+				"___message",
+				"___records_message",
+				"___records_status",
+				"___source",
+				"___status"
+			],
+			"groups": [
+				{
+					"title": "Ärenden",
+					"type": "array",
+					"arrayLayout": "inspector",
+					"titleTemplate": "{diarienummer} {arendemening}",
+					"key": "records",
+					"fields": [
+						"diarienummer",
+						"arendemening",
+						"fastighetsbeteckning",
+						"arendetyp",
+						"arendestatus",
+						"adress",
+						"antal_handlingar",
+						"avslutsdatum",
+						"beslutsdatum",
+						"handlaggare",
+						"registreringsdatum"
+					],
+					"groups": [
+						{
+							"title": "Handlingarna",
+							"showTitle": false,
+							"showArrayTitle": true,
+							"titleField": "beteckning",
+							"type": "array",
+							"key": "handlingar",
+							"fields": [
+								"___beteckning"
+							],
+							"groups": [
+								{
+									"title": "filer",
+									"type": "array",
+									"key": "filer",
+									"frameless": true,
+									"showTitle": false,
+									"showArrayTitle": false,
+									"fields": [
+										{
+											"key": "download_url",
+											"renderAs": "link",
+											"urlPrefix": "",
+											"title": "Länk till handling",
+											"linkText": "Länk"
+										},
+										"___filnamn",
+										{
+											"key": "___storlek",
+											"type": "number",
+											"unit": "B",
+											"hideIfEmpty": true
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

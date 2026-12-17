@@ -1,0 +1,139 @@
+{
+  "name": "oversikt",
+  "title": "Översikt & Nyckeltal",
+  "service": "fastighetsamfallighet",
+  "layout": "bento",
+  "expandable": false,
+  "showTitle": false,
+  "groups": [
+    {
+      "span": 12,
+      "frameless": true,
+      "expandable": false,
+      "showTitle": false,
+      "type": "html",
+      "content": "<h1>{{fastighetsattribut.trakt}} {{fastighetsattribut.block ? (fastighetsattribut.block + ':') : ''}}{{fastighetsattribut.enhet}}</h1><p style='color: var(--text-muted); margin-top: 4px;'>Fastighetsrapport • Status: {{fastighetsattribut.status || 'Okänd'}}</p>"
+    },
+    {
+      "span": 12,
+      "type": "kpi",
+      "title": "Nyckeltal",
+      "showTitle": false,
+      "frameless": true,
+      "expandable": false,
+      "items": [
+        {
+          "title": "Total areal",
+          "key": "features.0.properties.fastighetsattribut.totalareal",
+          "unit": "m²",
+          "variant": "teal",
+          "target": "#fastighet"
+        },
+        {
+          "title": "Taxeringsvärde",
+          "key": "taxering.features.0.properties.taxeringsenhetsattribut.taxeringsvarde",
+          "unit": "kr",
+          "variant": "amber",
+          "target": "#taxering"
+        },
+        {
+          "title": "Byggnader",
+          "expression": "{{ byggnad.features.length || 0 }}",
+          "unit": "st",
+          "variant": "purple",
+          "target": "#byggnad"
+        },
+        {
+          "title": "Folkbokförda",
+          "expression": "{{ befolkning.antal_folkbokforda || 0 }}",
+          "unit": "st",
+          "variant": "green",
+          "target": "#befolkning"
+        },
+        {
+          "title": "Arkivärenden",
+          "expression": "{{ iipax.antal_arenden || 0 }}",
+          "unit": "st",
+          "variant": "teal",
+          "target": "#iipax"
+        }
+      ]
+    },
+    {
+      "span": 6,
+      "type": "map",
+      "title": "Översiktskarta",
+      "showTitle": false,
+      "expandable": false,
+      "height": 280
+    },
+    {
+      "span": 6,
+      "title": "Snabböversikt",
+      "expandable": false,
+      "tableLayout": "row",
+      "fields": [
+        {
+          "title": "Fastighetsbeteckning",
+          "expression": "{{fastighetsattribut.trakt}} {{fastighetsattribut.block ? (fastighetsattribut.block + ':') : ''}}{{fastighetsattribut.enhet}}"
+        },
+        {
+          "key": "fastighetsattribut.status",
+          "title": "Status",
+          "renderAs": "badge",
+          "variant": "green"
+        },
+        {
+          "key": "fastighetsattribut.totalLandareal",
+          "title": "Landareal",
+          "type": "area",
+          "hideIfEmpty": true
+        },
+        {
+          "key": "fastighetsattribut.totalVattenareal",
+          "title": "Vattenareal",
+          "type": "area",
+          "hideIfEmpty": true
+        },
+        {
+          "title": "Antal områden",
+          "expression": "{{registerenhetsomrade.length || 1}} st"
+        },
+        {
+          "key": "fastighetsattribut.senasteAndringAllmannaDelen",
+          "title": "Senast ändrad",
+          "type": "date",
+          "hideIfEmpty": true
+        }
+      ]
+    },
+    {
+      "span": 12,
+      "title": "Byggnader i Kulturmiljöprogrammet",
+      "type": "gallery",
+      "key": "kulprog.byggnader",
+      "srcKey": "primar_bild",
+      "captionTemplate": "Byggnad {{id}} ({{omrade}})",
+      "urlPrefix": "https://example.com/kulprog/bilder/",
+      "columns": 4,
+      "lightbox": true,
+      "expandable": false,
+      "showTitle": true,
+      "showIf": "kulprog.byggnader.length > 0"
+    },
+    {
+      "span": 12,
+      "title": "Fastigheten ingår i värdefulla miljöer",
+      "type": "gallery",
+      "key": "kulprog.miljoer",
+      "srcKey": "primar_bild",
+      "captionKey": "namn",
+      "urlPrefix": "https://example.com/kulprog/miljobilder/",
+      "columns": 4,
+      "lightbox": true,
+      "expandable": false,
+      "showTitle": true,
+      "showIf": "kulprog.miljoer.length > 0"
+    }
+  ]
+}

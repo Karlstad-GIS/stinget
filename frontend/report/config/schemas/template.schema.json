@@ -1,0 +1,315 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://stinget.se/schemas/template.schema.json",
+  "title": "Stinget Template Configuration Schema",
+  "description": "Formellt schema och manifest för Stinget fastighetsrapport-mallar och TemplateBuilder.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Rapportens övergripande rubrik eller mallnamn.",
+      "default": "Fastighetsrapport"
+    },
+    "pageLayout": {
+      "type": "string",
+      "enum": ["page-cockpit", "page-classic", "page-3col", "page-bento-macro", "cockpit", "classic", "3col", "bento-macro"],
+      "default": "page-cockpit",
+      "description": "Övergripande sidlayout för rapporten: 'page-cockpit' (vänstermeny + fullbreddsyta), 'page-3col' (inspektionsportal med snabbfakta), 'page-classic' (centrerad pelare med toppnav) eller 'page-bento-macro' (2-kolumns makrogrid)."
+    },
+    "defaultStyle": {
+      "type": "string",
+      "enum": ["style-compact", "style-structured", "style-document", "default"],
+      "default": "style-compact",
+      "description": "Visuell stilmall för rapporten: 'style-compact' (dataintensiv, tight padding), 'style-structured' (kortbaserad med accenter), 'default' (standard)."
+    },
+    "defaultDisposition": {
+      "type": "string",
+      "enum": ["default", "auto", "inspector", "bento", "drawers", "flyout", "grid", "split"],
+      "default": "default",
+      "description": "Standard dispositionsmetod för rapportens sektioner och grupper."
+    },
+    "sections": {
+      "type": "array",
+      "description": "Lista över rapportens sektioner eller externa referenser ($ref).",
+      "items": {
+        "$ref": "#/definitions/SectionNode"
+      }
+    }
+  },
+  "required": ["sections"],
+  "definitions": {
+    "SectionNode": {
+      "type": "object",
+      "properties": {
+        "$ref": {
+          "type": "string",
+          "description": "Relativ sökväg eller URL till en extern sektions-JSON (t.ex. 'sections/kulprog.json')."
+        },
+        "service": {
+          "type": "string",
+          "description": "Namnet på API-tjänsten i backend (t.ex. 'kulprog', 'befolkning', 'va', 'detaljplaner')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Sektionens rubrik."
+        },
+        "layout": {
+          "type": "string",
+          "enum": ["default", "bento", "split"],
+          "default": "default",
+          "description": "Layout för sektionens inre grupper: 'default' (vertikalt flöde), 'bento' (responsiv 12-kolumns Bento-canvas), 'split' (2-spalt)."
+        },
+        "arrayLayout": {
+          "type": "string",
+          "enum": ["auto", "inspector", "cards", "drawer", "flyout"],
+          "default": "auto",
+          "description": "Hur features/objekt-loopar i sektionen ska renderas: 'auto' (adaptiv inspektor vid > threshold), 'inspector' (master-detail meny), 'cards' (sekventiella kort), 'drawer' (accordions), 'flyout' (slide-over panel)."
+        },
+        "inspectorThreshold": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4,
+          "description": "Antal objekt innan 'auto'-läget automatiskt slår om till inspektor med meny (standard: 4)."
+        },
+        "titleField": {
+          "type": "string",
+          "description": "Attribut i objektet som ska användas som titel istället för generiskt 'Objekt 1' (t.ex. 'byggnadsnamn', 'beteckning', 'namn')."
+        },
+        "titleTemplate": {
+          "type": "string",
+          "description": "Mallsats för titel, t.ex. '{namn} ({byggar})' eller '{beteckning} - {typ}'."
+        },
+        "arrayTitle": {
+          "type": "string",
+          "description": "Standardrubrik om titleField saknas (t.ex. 'Byggnad', 'Detaljplan')."
+        },
+        "showArrayTitle": {
+          "type": "boolean",
+          "default": true,
+          "description": "Om rubriken ska visas på objektkorten."
+        },
+        "frameless": {
+          "type": "boolean",
+          "default": false,
+          "description": "Om sektionen ska renderas utan ram/bakgrund."
+        },
+        "expandable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Om sektionen kan fällas ihop/expanderas som en accordion (<details>)."
+        },
+        "expanded": {
+          "type": "boolean",
+          "default": true,
+          "description": "Initialt expansionsläge för sektionen."
+        },
+        "groups": {
+          "type": "array",
+          "description": "Grupper och fält inom sektionen.",
+          "items": {
+            "$ref": "#/definitions/GroupNode"
+          }
+        }
+      }
+    },
+    "GroupNode": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["group", "array", "kpi", "gallery", "map", "html", "static", "custom-table"],
+          "default": "group",
+          "description": "Gruppens komponenttyp."
+        },
+        "key": {
+          "type": "string",
+          "description": "JSON-egenskapen som gruppen mappar mot (obligatorisk vid type='array')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Gruppens rubrik."
+        },
+        "showTitle": {
+          "type": "boolean",
+          "default": true,
+          "description": "Om gruppens rubrik ska visas."
+        },
+        "arrayLayout": {
+          "type": "string",
+          "enum": ["auto", "inspector", "cards", "drawer", "flyout"],
+          "default": "auto",
+          "description": "Layout för array-element inom gruppen."
+        },
+        "inspectorThreshold": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4,
+          "description": "Tröskelvärde för auto-inspektor i arrayen."
+        },
+        "titleField": {
+          "type": "string",
+          "description": "Attributfält för namngivning av objekten i arrayen."
+        },
+        "titleTemplate": {
+          "type": "string",
+          "description": "Mallsats för objektnamn i arrayen, t.ex. '{namn} ({byggar})'."
+        },
+        "tableLayout": {
+          "type": "string",
+          "enum": ["row", "column", "grid", "inline"],
+          "default": "row",
+          "description": "Tabellayout för fälten i gruppen: 'row' (vänster-label/höger-värde), 'column' (kolumnrubriker), 'grid' (kortrutnät), 'inline' (kompakt inline)."
+        },
+        "span": {
+          "type": "integer",
+          "enum": [4, 6, 8, 12],
+          "description": "Bredd i Bento Grid (4=en tredjedel, 6=halvbredd, 8=två tredjedelar, 12=fullbredd)."
+        },
+        "frameless": {
+          "type": "boolean",
+          "default": false,
+          "description": "Om gruppen ska renderas utan ram/bakgrund för ett renare utseende."
+        },
+        "expandable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Om gruppen kan fällas ihop/expanderas."
+        },
+        "expanded": {
+          "type": "boolean",
+          "default": true,
+          "description": "Initialt expansionsläge."
+        },
+        "hideIfEmpty": {
+          "type": "boolean",
+          "default": false,
+          "description": "Dölj hela gruppen om datan är tom eller null."
+        },
+        "showIf": {
+          "type": ["string", "object"],
+          "description": "Villkor för att visa gruppen, t.ex. 'byggnader.length > 0' eller '{ \"field\": \"status\", \"equals\": \"aktiv\" }'."
+        },
+        "content": {
+          "type": "string",
+          "description": "HTML eller markdown-text med variabelinterpolation {{fält}} (vid type='html' eller som gruppintroduktion)."
+        },
+        "items": {
+          "type": "array",
+          "description": "Lista över nyckeltalskort/KPI-objekt när type='kpi'.",
+          "items": {
+            "$ref": "#/definitions/KpiItemNode"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "description": "Fält som ska visas i gruppen.",
+          "items": {
+            "$ref": "#/definitions/FieldNode"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "description": "Nästlade undergrupper.",
+          "items": {
+            "$ref": "#/definitions/GroupNode"
+          }
+        }
+      }
+    },
+    "KpiItemNode": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Etikett/rubrik för nyckeltalet."
+        },
+        "expression": {
+          "type": "string",
+          "description": "Uttryck med variabelmall, t.ex. '{{byggnad.features.length || 0}}'."
+        },
+        "template": {
+          "type": "string",
+          "description": "Alternativt uttrycksfält för bakåtkompatibilitet."
+        },
+        "key": {
+          "type": "string",
+          "description": "Direkt sökväg till datavärde i GeoJSON/JSON."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Enhet som visas efter värdet (t.ex. 'm²', 'kr', 'st')."
+        },
+        "variant": {
+          "type": "string",
+          "enum": ["teal", "purple", "amber", "green"],
+          "default": "teal",
+          "description": "Färgaccent för kortet."
+        },
+        "target": {
+          "type": "string",
+          "description": "Mål-ID eller sektion att scrolla till och highlighta vid klick (t.ex. '#byggnader')."
+        },
+        "subtext": {
+          "type": "string",
+          "description": "Valfri förklarande undertitel under värdet."
+        }
+      }
+    },
+    "FieldNode": {
+      "type": ["string", "object"],
+      "description": "Ett fält kan anges antingen som en enkel sträng (fältnyckeln) eller som ett detaljerat fältobjekt.",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Sökväg till egenskapen i datat (t.ex. 'byggar', 'agare.namn')."
+        },
+        "title": {
+          "type": "string",
+          "description": "Etikett/label som visas för användaren."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "number", "date", "datetime", "boolean", "currency", "area", "link", "badge", "image"],
+          "default": "text",
+          "description": "Datatyp och formaterare för fältet."
+        },
+        "format": {
+          "type": "string",
+          "description": "Specifikt formatmönster (t.ex. 'YYYY-MM-DD', '0,0.00')."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Enhet som visas efter värdet (t.ex. 'm²', 'kr', 'st', 'år')."
+        },
+        "hideIfEmpty": {
+          "type": "boolean",
+          "default": true,
+          "description": "Dölj fältraden om värdet är tomt eller null."
+        },
+        "renderAs": {
+          "type": "string",
+          "enum": ["default", "flyout", "flyout-link", "badge", "link"],
+          "default": "default",
+          "description": "Hur fältet ska renderas: 'flyout'/'flyout-link' renderar en interaktiv knapp/länk som öppnar värdet/objektet i slide-over sidopanelen."
+        },
+        "flyoutTitle": {
+          "type": "string",
+          "description": "Rubrik i slide-over panelen när renderAs='flyout'."
+        },
+        "buttonText": {
+          "type": "string",
+          "description": "Text på knappen som öppnar flyouten (t.ex. 'Visa berörda')."
+        },
+        "nestedLayout": {
+          "type": "string",
+          "enum": ["default", "flyout"],
+          "description": "Alternativ för hur understrukturer ska renderas (t.ex. 'flyout')."
+        },
+        "href": {
+          "type": "string",
+          "description": "Länkmall vid type='link', t.ex. 'https://karta.se/?id={{id}}'."
+        }
+      }
+    }
+  }
+}

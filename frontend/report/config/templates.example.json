@@ -1,0 +1,100 @@
+{
+  "default": {
+    "title": "Fastighetsrapport",
+    "pageLayout": "page-3col",
+    "defaultStyle": "style-structured",
+    "sections": [
+      { "$ref": "sections/overview.json" },
+      { "$ref": "sections/fastighetsamfallighet.json" },
+      { "$ref": "sections/byggnad.json" },
+      { "$ref": "sections/befolkning.json" },
+      { "$ref": "sections/lagenhet.json" },
+      { "$ref": "sections/iipax.json" }
+    ],
+    "services": [
+      "fastighetsamfallighet",
+      "byggnad",
+      "befolkning",
+      "lagenhet",
+      "iipax"
+    ],
+    "settings": {
+      "brandTitle": "STINGET",
+      "brandSubtitle": "Fastighetsrapport",
+      "printTitle": "FASTIGHETSRAPPORT",
+      "printSubtitle": "Exempelkommun • Samhällsbyggnad",
+      "entityParam": "fastighet",
+      "entityLabel": "Fastighet",
+      "quickFilter": true,
+      "startView": "list",
+      "map": {
+        "projectionCode": "EPSG:3006",
+        "dataProjection": "EPSG:3006",
+        "zoom": 15,
+        "background": "osm",
+        "overlays": [],
+        "sources": {
+          "geoserver": {
+            "url": "https://geoserver.example.com/geoserver/ows",
+            "version": "1.1.1"
+          }
+        },
+        "layers": [
+          {
+            "id": "bgkarta",
+            "name": "BGkarta",
+            "title": "Bakgrundskarta",
+            "source": "geoserver",
+            "type": "WMS",
+            "group": "background",
+            "attribution": "© Exempelkommun"
+          }
+        ]
+      },
+      "quickFacts": [
+        {
+          "title": "Fastighet",
+          "expression": "{{fastighetsamfallighet.features.0.properties.fastighetsattribut.trakt}} {{fastighetsamfallighet.features.0.properties.fastighetsattribut.block ? (fastighetsamfallighet.features.0.properties.fastighetsattribut.block + ':') : ''}}{{fastighetsamfallighet.features.0.properties.fastighetsattribut.enhet}}",
+          "showIf": "fastighetsamfallighet.features.0.properties.fastighetsattribut.trakt",
+          "copyable": true
+        },
+        {
+          "title": "Total areal",
+          "expression": "{{fastighetsamfallighet.features.0.properties.fastighetsattribut.totalareal}} m²",
+          "showIf": "fastighetsamfallighet.features.0.properties.fastighetsattribut.totalareal"
+        },
+        {
+          "title": "Byggnader",
+          "expression": "{{byggnad.features.length}} st",
+          "showIf": "byggnad.features.length > 0"
+        },
+        {
+          "title": "Folkbokförda",
+          "expression": "{{befolkning.antal_folkbokforda}} st",
+          "showIf": "befolkning.antal_folkbokforda !== undefined"
+        },
+        {
+          "title": "Lägenheter",
+          "expression": "{{lagenhet.antal_lagenheter}} st",
+          "showIf": "lagenhet.antal_lagenheter > 0"
+        },
+        {
+          "title": "Arkivärenden",
+          "expression": "{{iipax.antal_arenden}} st",
+          "showIf": "iipax.antal_arenden > 0"
+        }
+      ],
+      "exports": [
+        {
+          "service": "befolkning",
+          "title": "Exportera befolkning till Excel",
+          "showIf": "befolkning.status === 'success'",
+          "groups": [
+            "GROUP_POPULATION_BASIC",
+            "GROUP_POPULATION_FULL"
+          ]
+        }
+      ]
+    }
+  }
+}

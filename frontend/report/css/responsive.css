@@ -1,0 +1,317 @@
+/* Sidlayout (Cockpit) */
+
+.workspace-grid-layout {
+  display: block;
+  width: 100%;
+}
+
+.sidebar-nav-panel {
+  display: none;
+}
+
+.sidebar-nav-header {
+  font-family: var(--font-family-header);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-teal);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  user-select: none;
+}
+
+.sidebar-nav-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-chevron {
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.sidebar-nav-panel.is-collapsed .sidebar-chevron {
+  transform: rotate(-90deg);
+}
+
+.sidebar-nav-panel.is-collapsed .sidebar-nav-body {
+  display: none !important;
+}
+
+.sidebar-nav-panel.is-collapsed {
+  padding-bottom: 8px !important;
+}
+
+.portal-quickfacts-rail {
+  display: none;
+}
+
+body.page-cockpit .app-container {
+  max-width: 1800px;
+  width: 100%;
+  padding: 16px 24px;
+}
+
+body.page-cockpit .workspace-grid-layout {
+  display: grid !important;
+  grid-template-columns: 240px minmax(0, 1fr) !important;
+  gap: 20px !important;
+  align-items: start !important;
+  width: 100% !important;
+}
+
+body.page-cockpit .sidebar-nav-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  position: sticky !important;
+  top: 16px !important;
+  background: var(--bg-section);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-main);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+body.page-cockpit .section-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+body.page-cockpit .section-nav button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+body.page-cockpit .section-nav button:hover,
+body.page-cockpit .section-nav button.active {
+  color: var(--text-main);
+  border-color: var(--accent-teal);
+  background: rgba(20, 184, 166, 0.15);
+}
+
+body.page-cockpit #container {
+  max-width: 100% !important;
+}
+
+body.page-cockpit .sections-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+
+body.page-cockpit .sections-wrapper > .section {
+  width: 100% !important;
+}
+
+@media (max-width: 1024px) {
+  body.page-cockpit .workspace-grid-layout {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  body.page-cockpit .sidebar-nav-panel {
+    position: static !important;
+    max-height: none !important;
+    padding: 10px 14px !important;
+    border-radius: var(--radius-md) !important;
+    background: var(--bg-section) !important;
+    box-shadow: var(--shadow-main) !important;
+    margin-bottom: 8px !important;
+  }
+  body.page-cockpit .sidebar-nav-header {
+    display: flex !important;
+  }
+  .sidebar-nav-panel.is-collapsed .sidebar-nav-header {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+  }
+  body.page-cockpit .section-nav {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    gap: 6px !important;
+    padding: 8px 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  body.page-cockpit .section-nav button {
+    width: 100% !important;
+    padding: 8px 10px !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: 12px !important;
+    text-align: left !important;
+  }
+}
+
+/* Mobilanpassning */
+@media (max-width: 768px) {
+  /* Site Header & telemetri på mobil */
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .app-header .telemetry {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Sektionsnavigering: Sticky mobil-scroll / flöde istället för spretig knappmatris */
+  .section-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+    border-radius: var(--radius-md) !important;
+    position: sticky;
+    top: 8px;
+    z-index: 100;
+    scrollbar-width: none; 
+  }
+
+  .section-nav::-webkit-scrollbar {
+    display: none; 
+  }
+
+  .section-nav button {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+  }
+
+  /* Sektioner och paneler */
+  .section, .details.section {
+    padding: 12px 14px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .section-header h2,
+  summary.section-header span {
+    font-size: 17px !important;
+  }
+
+  /* Datatabeller: radbryt i stället för horisontell scroll */
+  .custom-table {
+    width: 100%;
+    table-layout: fixed;
+    border-radius: var(--radius-sm);
+  }
+
+  .custom-table td,
+  .custom-table th,
+  .custom-table td dt,
+  .custom-table td dd {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .custom-table td,
+  .custom-table th {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  /* KPI-rutnät: 2 kolumner på surfplatta/mobil, 1 på minsta mobil */
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .kpi-card {
+    padding: 12px !important;
+  }
+
+  .kpi-value {
+    font-size: 20px !important;
+  }
+
+  /* Inspector-läge på mobil: Bryt till 1-kolumn */
+  .inspector-workspace {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .inspector-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-height: none !important;
+    padding-bottom: 4px;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .inspector-nav-item {
+    flex-shrink: 0;
+    padding: 8px 12px !important;
+    white-space: nowrap;
+  }
+
+  /* Flyout Drawer: Ta 100% fullbredd på mobil så data syns ordentligt */
+  .flyout-drawer {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+
+  .flyout-header {
+    padding: 14px 16px;
+  }
+
+  .flyout-body {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Mycket små skärmar */
+  .kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .section-nav button {
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+  }
+}
+

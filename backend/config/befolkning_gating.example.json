@@ -1,0 +1,26 @@
+{
+  "serviceAccess": {
+    "requiredGroup": "GROUP_ALL_USERS",
+    "message": "[Åtkomst Begränsad: Kräver att du är inloggad]"
+  },
+  "detailedAccess": {
+    "requiredGroup": ["GROUP_POPULATION_BASIC", "GROUP_POPULATION_FULL"],
+    "message": "[Åtkomst Begränsad: Kräver behörighet för folkbokföring]"
+  },
+  "exportAccess": {
+    "requiredGroup": ["GROUP_POPULATION_BASIC", "GROUP_POPULATION_FULL"],
+    "message": "[Åtkomst Begränsad: Du saknar behörighet att ladda ner och exportera personuppgifter]"
+  },
+  "gatingRules": [
+    {
+      "path": "Alder",
+      "requiredGroup": ["GROUP_POPULATION_BASIC", "GROUP_POPULATION_FULL"],
+      "defaultValue": "[[RESTRICTED]]"
+    },
+    {
+      "path": "PNR",
+      "requiredGroup": ["GROUP_POPULATION_FULL"],
+      "defaultValue": "[[RESTRICTED]]"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+/* Utskrift / PDF (A4). Förberedelsen (utfällt, ljust tema, kartstorlek) görs i js/report/print.js. */
+
+.print-header {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1A202C !important;
+    font-size: 11pt !important;
+  }
+
+  .print-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #0f172a !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 24px !important;
+    width: 100% !important;
+    break-inside: avoid;
+  }
+
+  .print-header-brand { text-align: left; }
+  .print-header-meta { text-align: right; }
+
+  .print-header-title {
+    font-size: 20pt !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+    color: #0f172a !important;
+    line-height: 1.1 !important;
+  }
+
+  .print-header-sub {
+    font-size: 9pt !important;
+    color: #475569 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin-top: 4px !important;
+  }
+
+  .print-header-prop {
+    font-size: 13pt !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+  }
+
+  .print-header-date {
+    font-size: 8.5pt !important;
+    color: #64748b !important;
+    margin-top: 3px !important;
+  }
+
+  /* Dölj interaktiva kontroller och navigering på papper */
+  html body.is-printing .sidebar-nav-panel,
+  html body.is-printing .portal-quickfacts-rail,
+  html body.is-printing .section-nav,
+  html body.is-printing .app-header,
+  .app-header,
+  .section-nav,
+  .sidebar-nav-panel,
+  .portal-quickfacts-rail,
+  .flyout-drawer,
+  .flyout-backdrop,
+  .flyout-open-btn,
+  .inspector-nav,
+  .theme-toggle-btn,
+  .layout-toggle-btn,
+  .excel-export-btn,
+  .lightbox-backdrop,
+  .report-map-card .ol-control,
+  .report-map-layer-selector,
+  .section-link-btn,
+  .quickfact-chip .copy-icon {
+    display: none !important;
+  }
+
+  .app-container,
+  .workspace-grid-layout,
+  .main-content-panel,
+  #container,
+  #output {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Alla sektioner skrivs ut, oavsett flikläge */
+  html body.is-printing .section,
+  html body.is-printing details.section,
+  .section,
+  details.section,
+  details.group-expandable,
+  details.item-drawer {
+    display: block !important;
+    animation: none !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Sektioner och grupper får brytas mellan sidor; mindre block hålls ihop */
+  html body .section,
+  html body details.section,
+  html body .groups,
+  html body .array-cards {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .card,
+  .array-cards > .card,
+  .report-map-card,
+  .kpi-card,
+  dl,
+  figure,
+  tr,
+  .inspector-canvas-header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .section-header,
+  summary,
+  h2,
+  h3,
+  h4,
+  .inspector-canvas-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  thead { display: table-header-group; } /* tabellrubriken upprepas på varje sida */
+
+  details.section > summary,
+  details.group-expandable > summary,
+  details.item-drawer > summary {
+    display: block !important;
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    padding: 8px 12px !important;
+  }
+
+  details.section > .groups,
+  details.group-expandable > *,
+  details.item-drawer > .drawer-content {
+    display: block !important;
+    padding: 12px !important;
+  }
+
+  /* Inspektören: alla objekt efter varandra i stället för ett åt gången */
+  .inspector-workspace { display: block !important; }
+  .inspector-canvas { display: none !important; }
+  .inspector-print-all { display: block !important; }
+  .inspector-print-all > .card { margin-bottom: 12px; }
+
+  .custom-table {
+    border-collapse: collapse !important;
+    border: 1px solid #CBD5E1 !important;
+    font-size: 10pt !important;
+  }
+
+  .custom-table th,
+  .custom-table td {
+    border: 1px solid #CBD5E1 !important;
+    color: #1E293B !important;
+    padding: 6px 10px !important;
+    background: transparent !important;
+  }
+
+  .custom-table th,
+  .custom-table td.td-label {
+    background: #F1F5F9 !important;
+    color: #334155 !important;
+    font-weight: 700 !important;
+  }
+
+  dl {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+  }
+
+  dl dt { color: #64748B !important; }
+  dl dd { color: #0F172A !important; }
+
+  /* Kartor: hela bredden, fast storlek (print.js sätter pixelstorleken innan kartan ritas om) */
+  .report-map-card { display: block !important; width: 100% !important; }
+  .report-map-viewport { max-width: 100% !important; }
+}

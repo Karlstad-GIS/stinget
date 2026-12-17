@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "befolkningsresponse": {
+      "type": "object",
+      "properties": {
+        "antal": {
+          "type": "integer",
+          "title": "Antal folkbokförda"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status"
+        },
+        "source": {
+          "type": "string",
+          "title": "Datakälla"
+        },
+        "records": {
+          "type": "array",
+          "title": "Befolkningsposter",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Fastighet": {
+                "type": "string",
+                "title": "Fastighet"
+              },
+              "Namn": {
+                "type": "string",
+                "title": "Namn"
+              },
+              "Bostadsadress": {
+                "type": "string",
+                "title": "Bostadsadress"
+              },
+              "Postnummer": {
+                "type": "string",
+                "title": "Postnummer"
+              },
+              "Postort": {
+                "type": "string",
+                "title": "Postort"
+              },
+              "Alder": {
+                "type": "integer",
+                "title": "Ålder"
+              },
+              "FNR": {
+                "type": "integer",
+                "title": "Födelsenummer/Personnummer (FNR)"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

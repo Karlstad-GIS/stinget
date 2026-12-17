@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lägenhet – API-svar",
+  "description": "Svaret från tjänsten 'lagenhet' (lägenhetsregister ur FB FIR / OV_FB_LGH_BYG_V2 för en fastighet).",
+  "type": "object",
+  "properties": {
+    "lagenhet": {
+      "$ref": "#/definitions/lagenhetResponse"
+    }
+  },
+  "required": ["lagenhet"],
+  "additionalProperties": false,
+  "definitions": {
+    "typFordelning": {
+      "type": "object",
+      "title": "Fördelning per lägenhetstyp",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "byggnadLagenhetSummary": {
+      "type": "object",
+      "title": "Lägenheter per byggnad",
+      "properties": {
+        "byggnad_uuid": {
+          "type": ["string", "null"],
+          "title": "Byggnads-UUID"
+        },
+        "antal": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Antal lägenheter i byggnaden"
+        },
+        "per_typ": {
+          "$ref": "#/definitions/typFordelning"
+        }
+      },
+      "required": ["byggnad_uuid", "antal", "per_typ"],
+      "additionalProperties": false
+    },
+    "lagenhetResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["success", "restricted"],
+          "title": "Status"
+        },
+        "source": {
+          "type": "string",
+          "title": "Datakälla"
+        },
+        "message": {
+          "type": "string",
+          "title": "Meddelande vid begränsad åtkomst"
+        },
+        "antal_lagenheter": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Totalt antal lägenheter på fastigheten"
+        },
+        "per_typ": {
+          "$ref": "#/definitions/typFordelning"
+        },
+        "per_byggnad": {
+          "type": "array",
+          "title": "Sammanfattning per byggnad",
+          "items": {
+            "$ref": "#/definitions/byggnadLagenhetSummary"
+          }
+        },
+        "records_status": {
+          "type": "string",
+          "enum": ["restricted"],
+          "title": "Status för detaljposter"
+        },
+        "records_message": {
+          "type": "string",
+          "title": "Meddelande när detaljposter är begränsade"
+        },
+        "records": {
+          "type": "array",
+          "title": "Lägenhetsposter",
+          "items": {
+            "type": "object",
+            "properties": {
+              "UuidFastighet": {
+                "type": "string",
+                "title": "Fastighets-UUID"
+              },
+              "UuidByggnad": {
+                "type": ["string", "null"],
+                "title": "Byggnads-UUID"
+              },
+              "UuidAdressplats": {
+                "type": ["string", "null"],
+                "title": "Adressplats-UUID"
+              },
+              "UuidEntre": {
+                "type": ["string", "null"],
+                "title": "Entré-UUID"
+              },
+              "UuidLagenhet": {
+                "type": "string",
+                "title": "Lägenhets-UUID"
+              },
+              "Lagenhetskategori": {
+                "type": ["string", "null"],
+                "title": "Lägenhetskategori / typ"
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": ["status"]
+    }
+  }
+}

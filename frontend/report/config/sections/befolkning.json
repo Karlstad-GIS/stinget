@@ -1,0 +1,44 @@
+{
+  "name": "befolkning",
+  "title": "Befolkningsuppgifter (KID)",
+  "service": "befolkning",
+  "expanded": true,
+  "expandable": true,
+  "groups": [
+    {
+      "type": "kpi",
+      "title": "Sammanfattning",
+      "showTitle": false,
+      "frameless": true,
+      "expandable": false,
+      "items": [
+        {
+          "key": "antal_folkbokforda",
+          "title": "Folkbokförda på fastigheten",
+          "unit": "st",
+          "variant": "green"
+        }
+      ]
+    },
+    {
+      "title": "Folkbokförda personer",
+      "type": "array",
+      "key": "records",
+      "hideIfEmpty": false,
+      "arrayLayout": "flyout",
+      "titleField": "Namn",
+      "tableLayout": "row",
+      "expandable": false,
+      "fields": [
+        { "key": "Namn", "title": "Namn" },
+        { "key": "Alder", "title": "Ålder", "unit": "år", "hideIfEmpty": true },
+        { "key": "PNR", "title": "Personnummer", "hideIfEmpty": true },
+        {
+          "title": "Adress",
+          "expression": "{{Bostadsadress}}, {{Postnummer}} {{Postort}}"
+        },
+        { "key": "Fastighet", "title": "Fastighet", "hideIfEmpty": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kulturmiljöprogram Respons",
+  "description": "Schema för svar från kulturmiljöprogrammet",
+  "definitions": {
+    "kulprogresponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "title": "Status"
+        },
+        "fastighet": {
+          "type": "string",
+          "title": "Fastighets-UUID"
+        },
+        "antal_byggnader": {
+          "type": "integer",
+          "title": "Antal byggnader"
+        },
+        "antal_miljoer": {
+          "type": "integer",
+          "title": "Antal miljöer"
+        },
+        "byggnader": {
+          "type": "array",
+          "title": "Byggnader",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "title": "Byggnads-ID"
+              },
+              "gammal_fastighet": {
+                "type": ["string", "null"],
+                "title": "Fastighetsbeteckning vid inventering"
+              },
+              "gammal_byggnad": {
+                "type": ["string", "null"],
+                "title": "Byggnadsnummer vid inventering"
+              },
+              "omrade": {
+                "type": ["string", "null"],
+                "title": "Område/Stadsdel"
+              },
+              "btyp1": {
+                "type": ["string", "null"],
+                "title": "Byggnadstyp/Arkitekturstil 1"
+              },
+              "btyp2": {
+                "type": ["string", "null"],
+                "title": "Byggnadstyp/Arkitekturstil 2"
+              },
+              "btyp3": {
+                "type": ["string", "null"],
+                "title": "Byggnadstyp/Arkitekturstil 3"
+              },
+              "byggar": {
+                "type": ["string", "null"],
+                "title": "Byggår"
+              },
+              "klassificering": {
+                "type": ["string", "null"],
+                "title": "Kulturhistorisk klassificering"
+              },
+              "ovrigt_skydd": {
+                "type": ["string", "null"],
+                "title": "Övrigt skydd"
+              },
+              "vardemotivering": {
+                "type": ["string", "null"],
+                "title": "Värdemotivering"
+              },
+              "inventeringsdatum": {
+                "type": ["string", "null"],
+                "title": "Inventeringsdatum"
+              },
+              "full_signatur": {
+                "type": ["string", "null"],
+                "title": "Inventerarens fulla signatur"
+              },
+              "byggnadsbeskrivning": {
+                "type": ["string", "null"],
+                "title": "Byggnadsbeskrivning"
+              },
+              "arkitekt": {
+                "type": ["string", "null"],
+                "title": "Arkitekt"
+              },
+              "byggherre": {
+                "type": ["string", "null"],
+                "title": "Byggherre"
+              },
+              "forandringar": {
+                "type": ["string", "null"],
+                "title": "Förändringar"
+              },
+              "kulturhistoria": {
+                "type": ["string", "null"],
+                "title": "Kulturhistoria"
+              },
+              "las_vidare": {
+                "type": ["string", "null"],
+                "title": "Läs vidare / Referenser"
+              },
+              "skydd_ri": {
+                "type": ["boolean", "null"],
+                "title": "Riksintresse för kulturmiljövård"
+              },
+              "skydd_bm": {
+                "type": ["boolean", "null"],
+                "title": "Byggnadsminne"
+              },
+              "skydd_kyrka": {
+                "type": ["boolean", "null"],
+                "title": "Kyrkligt kulturminne"
+              },
+              "skydd_dp": {
+                "type": ["boolean", "null"],
+                "title": "Skyddat i detaljplan (q/k-märkning)"
+              },
+              "skydd_1984_byggnad": {
+                "type": ["boolean", "null"],
+                "title": "Inventering 1984 - Värdefull byggnad"
+              },
+              "skydd_1984_miljo": {
+                "type": ["boolean", "null"],
+                "title": "Inventering 1984 - Värdefull miljö"
+              },
+              "skydd_1980_centrum": {
+                "type": ["boolean", "null"],
+                "title": "Inventering 1980 - Centrum"
+              },
+              "skydd_dv": {
+                "type": ["boolean", "null"],
+                "title": "Dokumenterat värde"
+              },
+              "skydd_ls": {
+                "type": ["boolean", "null"],
+                "title": "Länsstyrelsens särskilda beslut"
+              },
+              "riven_andrad": {
+                "type": ["boolean", "null"],
+                "title": "Riven eller ändrad"
+              },
+              "gammalt_byggnadsid": {
+                "type": ["string", "null"],
+                "title": "Tidigare byggnads-ID"
+              },
+              "riksnyckel": {
+                "type": ["string", "null"],
+                "title": "Riksantikvarieämbetets nyckel"
+              },
+              "signatur": {
+                "type": ["string", "null"],
+                "title": "Signatur"
+              },
+              "externid": {
+                "type": ["string", "null"],
+                "title": "Externt ID"
+              },
+              "publicera": {
+                "type": ["boolean", "null"],
+                "title": "Publiceringsstatus"
+              },
+              "karaktarsprogram": {
+                "type": ["string", "null"],
+                "title": "Karaktärsprogram"
+              },
+              "riven": {
+                "type": ["boolean", "null"],
+                "title": "Riven"
+              },
+              "andrad": {
+                "type": ["boolean", "null"],
+                "title": "Ändrad"
+              },
+              "lon": {
+                "type": ["number", "null"],
+                "title": "Longitud"
+              },
+              "lat": {
+                "type": ["number", "null"],
+                "title": "Latitud"
+              },
+              "primar_bild": {
+                "type": ["string", "null"],
+                "title": "Primär bild"
+              },
+              "bilder": {
+                "type": "array",
+                "title": "Bilder för byggnaden",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sokvag": {
+                      "type": ["string", "null"],
+                      "title": "Sökväg till bild"
+                    },
+                    "sortering": {
+                      "type": ["integer", "null"],
+                      "title": "Sorteringsordning"
+                    }
+                  },
+                  "required": ["sokvag"]
+                }
+              }
+            },
+            "required": ["id"]
+          }
+        },
+        "miljoer": {
+          "type": "array",
+          "title": "Miljöer",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "title": "Miljö-ID"
+              },
+              "omrade": {
+                "type": ["string", "null"],
+                "title": "Område/Stadsdel"
+              },
+              "namn": {
+                "type": ["string", "null"],
+                "title": "Miljöns namn"
+              },
+              "fastigheter": {
+                "type": ["string", "null"],
+                "title": "Berörda fastigheter"
+              },
+              "klassificering": {
+                "type": ["string", "null"],
+                "title": "Kulturhistorisk klassificering"
+              },
+              "bef_skydd": {
+                "type": ["string", "null"],
+                "title": "Befintligt skydd"
+              },
+              "miljobesk": {
+                "type": ["string", "null"],
+                "title": "Miljöbeskrivning"
+              },
+              "vardemot": {
+                "type": ["string", "null"],
+                "title": "Värdemotivering"
+              },
+              "historik": {
+                "type": ["string", "null"],
+                "title": "Historik"
+              },
+              "las_vidare": {
+                "type": ["string", "null"],
+                "title": "Läs vidare / Referenser"
+              },
+              "inv_dat": {
+                "type": ["string", "null"],
+                "title": "Inventeringsdatum"
+              },
+              "signatur": {
+                "type": ["string", "null"],
+                "title": "Signatur"
+              },
+              "externid": {
+                "type": ["string", "null"],
+                "title": "Externt ID"
+              },
+              "publicera": {
+                "type": ["boolean", "null"],
+                "title": "Publiceringsstatus"
+              },
+              "lon": {
+                "type": ["number", "null"],
+                "title": "Longitud"
+              },
+              "lat": {
+                "type": ["number", "null"],
+                "title": "Latitud"
+              },
+              "primar_bild": {
+                "type": ["string", "null"],
+                "title": "Primär bild"
+              },
+              "bilder": {
+                "type": "array",
+                "title": "Bilder för miljön",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sokvag": {
+                      "type": ["string", "null"],
+                      "title": "Sökväg till bild"
+                    },
+                    "sortering": {
+                      "type": ["integer", "null"],
+                      "title": "Sorteringsordning"
+                    }
+                  },
+                  "required": ["sokvag"]
+                }
+              }
+            },
+            "required": ["id"]
+          }
+        }
+      },
+      "required": [
+        "status",
+        "fastighet",
+        "antal_byggnader",
+        "antal_miljoer",
+        "byggnader",
+        "miljoer"
+      ]
+    }
+  },
+  "required": [
+    "kulprog"
+  ]
+}

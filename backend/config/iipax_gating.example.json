@@ -1,0 +1,20 @@
+{
+  "serviceAccess": {
+    "requiredGroup": "*",
+    "message": "[Åtkomst Begränsad: Kräver att du är inloggad]"
+  },
+  "detailedAccess": {
+    "requiredGroup": ["GROUP_IIPAX_READ", "GROUP_ADMIN"],
+    "message": "[Åtkomst Begränsad: Kräver behörighet för arkivärenden]"
+  },
+  "gatingRules": [
+    {
+      "path": "handlaggare",
+      "requiredGroup": "GROUP_IIPAX_FULL"
+    },
+    {
+      "path": "handlingar.beskrivning",
+      "requiredGroup": ["GROUP_IIPAX_READ", "GROUP_IIPAX_FULL"]
+    }
+  ]
+}

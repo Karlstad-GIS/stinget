@@ -1,0 +1,123 @@
+{
+  "name": "fastighet",
+  "title": "Fastighetsinformation",
+  "service": "fastighetsamfallighet",
+  "layout": "bento",
+  "expanded": true,
+  "expandable": true,
+  "groups": [
+    {
+      "span": 6,
+      "title": "Arealuppgifter",
+      "expandable": false,
+      "tableLayout": "grid",
+      "columns": 3,
+      "fields": [
+        {
+          "key": "fastighetsattribut.totalareal",
+          "title": "Total areal",
+          "type": "area",
+          "hideIfEmpty": true
+        },
+        {
+          "key": "fastighetsattribut.totalLandareal",
+          "title": "Landareal",
+          "type": "area",
+          "hideIfEmpty": true
+        },
+        {
+          "key": "fastighetsattribut.totalVattenareal",
+          "title": "Vattenareal",
+          "type": "area",
+          "hideIfEmpty": true
+        }
+      ]
+    },
+    {
+      "span": 6,
+      "title": "Registeruppgifter",
+      "expandable": false,
+      "tableLayout": "grid",
+      "columns": 2,
+      "fields": [
+        {
+          "key": "fastighetsattribut.status",
+          "title": "Status",
+          "renderAs": "badge",
+          "variant": "green"
+        },
+        {
+          "key": "fastighetsattribut.senasteAndringAllmannaDelen",
+          "title": "Senaste ändring",
+          "type": "date",
+          "hideIfEmpty": true
+        },
+        {
+          "key": "ursprung",
+          "title": "Ursprung",
+          "fullWidth": true,
+          "hideIfEmpty": true
+        },
+        {
+          "key": "fastighetsattribut.objektidentitet",
+          "title": "Objekt-UUID",
+          "fullWidth": true,
+          "hideIfEmpty": true
+        }
+      ]
+    },
+    {
+      "span": 12,
+      "title": "Fastighetsåtgärder",
+      "type": "array",
+      "key": "fastighetsatgard",
+      "expandable": true,
+      "expanded": true,
+      "arrayLayout": "inspector",
+      "titleTemplate": "{atgardsdatum} – {atgardstyp1} ({aktbeteckning})",
+      "tableLayout": "grid",
+      "columns": 2,
+      "fields": [
+        { "key": "aktbeteckning", "title": "Aktbeteckning" },
+        { "key": "atgardsdatum", "title": "Åtgärdsdatum", "type": "date" },
+        { "key": "atgardstyp1", "title": "Åtgärdstyp 1" },
+        { "key": "atgardstyp2", "title": "Åtgärdstyp 2", "hideIfEmpty": true },
+        { "key": "atgardstyp3", "title": "Åtgärdstyp 3", "hideIfEmpty": true },
+        { "key": "littera", "title": "Littera", "hideIfEmpty": true },
+        { "key": "lopnummer", "title": "Löpnummer", "hideIfEmpty": true },
+        { "key": "atgardsanmarkning", "title": "Anmärkning", "fullWidth": true, "hideIfEmpty": true }
+      ]
+    },
+    {
+      "span": 12,
+      "title": "Skiften (registerenhetsområden)",
+      "type": "array",
+      "key": "registerenhetsomrade",
+      "arrayLayout": "table",
+      "expandable": true,
+      "expanded": false,
+      "hideIfEmpty": true,
+      "fields": [
+        { "key": "omradesnummer", "title": "Områdesnummer" },
+        { "key": "omradetsTotalareal", "title": "Areal", "type": "area", "hideIfEmpty": true },
+        { "key": "omradesbeskrivning", "title": "Beskrivning", "hideIfEmpty": true }
+      ]
+    },
+    {
+      "span": 12,
+      "title": "Andelar i samfälligheter",
+      "type": "array",
+      "key": "andelisamfallighet",
+      "arrayLayout": "table",
+      "expandable": true,
+      "expanded": false,
+      "hideIfEmpty": true,
+      "fields": [
+        { "key": "beteckning", "title": "Samfällighet", "hideIfEmpty": true },
+        { "key": "andelstal", "title": "Andelstal", "hideIfEmpty": true },
+        { "key": "andelssort", "title": "Sort", "hideIfEmpty": true },
+        { "key": "samfallighetsandamal", "title": "Ändamål", "hideIfEmpty": true }
+      ]
+    }
+  ]
+}

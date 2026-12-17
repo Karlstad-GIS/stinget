@@ -1,0 +1,21 @@
+{
+  "defaultRequiredGroup": "AUTHENTICATED",
+  "publicServices": [],
+  "gatingRules": [
+    {
+      "path": "inskrivning.features[*].properties.agande",
+      "requiredGroup": ["GROUP_PROPERTY_OWNERS_BASIC", "GROUP_PROPERTY_OWNERS_FULL"],
+      "defaultValue": "[Åtkomst Begränsad: Kräver behörighet för fastighetsägare]"
+    },
+    {
+      "path": "inskrivning.features[*].properties.agande[*].agare.person.personnummer",
+      "requiredGroup": "GROUP_PROPERTY_OWNERS_FULL",
+      "defaultValue": "[Åtkomst Begränsad: Kräver utökad behörighet för personnummer]"
+    },
+    {
+      "path": "fastighetsamfallighet.features[0].properties.fastighetsattribut.totalLandareal",
+      "requiredGroup": "*",
+      "defaultValue": "[Åtkomst Begränsad: Kräver inloggning]"
+    }
+  ]
+}

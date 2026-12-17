@@ -1,0 +1,29 @@
+{
+  "taxering": {
+    "serviceAccess": {
+      "requiredGroup": "GROUP_TAXERING",
+      "message": "[Åtkomst Begränsad: Kräver behörighet för taxeringsuppgifter]"
+    },
+    "gatingRules": []
+  },
+  "inskrivning": {
+    "serviceAccess": {
+      "requiredGroup": "*",
+      "message": "[Åtkomst Begränsad: Kräver att du är inloggad]"
+    },
+    "gatingRules": [
+      {
+        "path": "features.properties.agande.agare.person.personnummer",
+        "requiredGroup": ["GROUP_PROPERTY_OWNERS_FULL", "GROUP_ADMIN"],
+        "maskValue": "[Åtkomst Begränsad]"
+      }
+    ]
+  },
+  "byggnad": {
+    "serviceAccess": {
+      "requiredGroup": "PUBLIC",
+      "message": "[Åtkomst Begränsad]"
+    },
+    "gatingRules": []
+  }
+}

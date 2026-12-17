@@ -1,0 +1,15 @@
+{
+  "serviceAccess": {
+    "requiredGroup": "GROUP_ALL_USERS",
+    "message": "[Åtkomst Begränsad: Kräver att du är inloggad]"
+  },
+  "detailedAccess": {
+    "requiredGroup": ["GROUP_PROPERTY_OWNERS_BASIC", "GROUP_PROPERTY_OWNERS_FULL"],
+    "message": "[Åtkomst Begränsad: Kräver behörighet för fastighetsägare]"
+  },
+  "exportAccess": {
+    "requiredGroup": ["GROUP_PROPERTY_OWNERS_BASIC", "GROUP_PROPERTY_OWNERS_FULL"],
+    "message": "[Åtkomst Begränsad: Du saknar behörighet att ladda ner och exportera fastighetsägaruppgifter]"
+  },
+  "gatingRules": []
+}
