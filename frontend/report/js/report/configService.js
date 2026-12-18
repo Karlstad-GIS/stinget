@@ -1,4 +1,9 @@
-import { REPORT_CONFIG as config } from "../../config/report.js";
+let config = {};
+try {
+  ({ REPORT_CONFIG: config } = await import('../../config/report.js'));
+} catch {
+  ({ REPORT_CONFIG: config } = await import('../../config/report.example.js'));
+}
 
 let templates = {};
 let loadedTemplate = {};
