@@ -1,0 +1,258 @@
+{
+  "_readme": "Exempel på fälttyper. Öppna index.html?demo=fieldtypes (utan backend) eller importera 'template' i templatebuilder.html. 'data' är exempeldata för tjänsten 'exempel'.",
+  "template": {
+    "title": "Exempel: fälttyper",
+    "pageLayout": "page-classic",
+    "defaultStyle": "style-compact",
+    "settings": {
+      "brandTitle": "Exempel",
+      "brandSubtitle": "Fälttyper",
+      "quickFilter": false,
+      "startView": "list"
+    },
+    "services": [
+      "exempel"
+    ],
+    "sections": [
+      {
+        "name": "berakade",
+        "title": "Beräknade fält (expression)",
+        "service": "exempel",
+        "groups": [
+          {
+            "title": "Uttryck i stället för egenskap",
+            "showTitle": false,
+            "fields": [
+              "namn",
+              {
+                "title": "Adress",
+                "expression": "{{gatunamn}} {{nummer}}, {{ort}}"
+              },
+              {
+                "title": "Antal byggnader",
+                "expression": "{{byggnader.length}} st"
+              },
+              {
+                "title": "Yta, avrundad",
+                "expression": "{{yta | round:1}} m²"
+              },
+              {
+                "title": "Med reservvärde",
+                "expression": "{{saknas || 'Uppgift saknas'}}"
+              },
+              {
+                "title": "Dolt (tomt resultat)",
+                "expression": "{{saknas}}"
+              },
+              {
+                "title": "Visas bara vid status Aktiv",
+                "expression": "Aktiv fastighet",
+                "showIf": "status === 'Aktiv'"
+              },
+              {
+                "title": "Med HTML (saneras)",
+                "expression": "<b>{{namn}}</b> i <i>{{ort}}</i>",
+                "renderAs": "html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "lankar",
+        "title": "Länkar (renderAs: link)",
+        "service": "exempel",
+        "groups": [
+          {
+            "title": "Länkar",
+            "showTitle": false,
+            "fields": [
+              {
+                "key": "lank_id",
+                "title": "Karta",
+                "renderAs": "link",
+                "href": "https://karta.example.se/?id={{lank_id}}",
+                "linkText": "Öppna i karta"
+              },
+              {
+                "key": "dokument",
+                "title": "Dokument (urlPrefix)",
+                "renderAs": "link",
+                "urlPrefix": "https://dokument.example.se/",
+                "linkText": "Visa dokument"
+              },
+              {
+                "title": "Sök på namnet",
+                "expression": "{{namn}}",
+                "renderAs": "link",
+                "href": "https://www.google.com/search?q={{namn}}",
+                "linkText": "Sök"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "title": "Format och märken",
+        "service": "exempel",
+        "groups": [
+          {
+            "title": "Formatering",
+            "showTitle": false,
+            "tableLayout": "grid",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "status",
+                "renderAs": "badge",
+                "variant": "green"
+              },
+              {
+                "key": "kategori",
+                "title": "Kategori",
+                "renderAs": "badge",
+                "variant": "amber"
+              },
+              {
+                "key": "pris",
+                "title": "Taxeringsvärde",
+                "formatter": "currency"
+              },
+              {
+                "key": "yta",
+                "title": "Areal",
+                "formatter": "area",
+                "unit": ""
+              },
+              {
+                "key": "datum",
+                "title": "Inskrivet",
+                "formatter": "formatDate"
+              },
+              {
+                "key": "anteckning",
+                "title": "Anteckning (hjälptext)",
+                "description": "Visas som tooltip på etiketten",
+                "fullWidth": true
+              },
+              {
+                "key": "tomt_fält",
+                "title": "Tomt fält döljs",
+                "hideIfEmpty": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "text",
+        "title": "Text, HTML och flyout",
+        "service": "exempel",
+        "groups": [
+          {
+            "title": "Textblock och HTML",
+            "showTitle": false,
+            "fields": [
+              {
+                "type": "text",
+                "content": "<p>Fastigheten <b>{{namn}}</b> ligger i {{ort}} och har {{byggnader.length}} byggnader.</p>"
+              },
+              {
+                "key": "html_info",
+                "title": "Formaterad text från backend",
+                "renderAs": "html"
+              },
+              {
+                "key": "byggnader",
+                "title": "Byggnader",
+                "renderAs": "flyout",
+                "buttonText": "Visa byggnader",
+                "flyoutTitle": "Byggnader"
+              }
+            ]
+          },
+          {
+            "title": "Nyckeltal",
+            "type": "kpi",
+            "items": [
+              {
+                "title": "Byggnader",
+                "expression": "{{byggnader.length}}",
+                "unit": "st",
+                "variant": "teal"
+              },
+              {
+                "title": "Yta",
+                "expression": "{{yta | round:0}}",
+                "unit": "m²",
+                "variant": "green"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "karta",
+        "title": "Karta",
+        "service": "exempel",
+        "groups": [
+          {
+            "title": "Läge",
+            "showTitle": false,
+            "fields": [
+              {
+                "type": "map",
+                "title": "Läge (feature.bbox)",
+                "height": 220
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "data": {
+    "exempel": {
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "namn": "Exempelfastigheten 1:1",
+            "gatunamn": "Storgatan",
+            "nummer": 12,
+            "ort": "Exempelstaden",
+            "status": "Aktiv",
+            "kategori": "Bostad",
+            "yta": 1234.5678,
+            "pris": 1250000,
+            "datum": "2024-05-17T10:00:00",
+            "lank_id": "abc-123",
+            "dokument": "plan/2024-17.pdf",
+            "anteckning": "Det här är en längre anteckning som visar fullWidth och hjälptext.",
+            "html_info": "<p><b>Fet</b> text med <a href=\"https://example.com\">en länk</a>.</p><script>alert('tas bort av saneraren')</script>",
+            "byggnader": [
+              {
+                "beteckning": "Huvudbyggnad",
+                "byggar": 1952,
+                "yta": 140
+              },
+              {
+                "beteckning": "Garage",
+                "byggar": 1980,
+                "yta": 28
+              }
+            ]
+          },
+          "geometry": null,
+          "bbox": [
+            414900,
+            6583300,
+            415100,
+            6583500
+          ]
+        }
+      ]
+    }
+  }
+}

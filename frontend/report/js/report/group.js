@@ -261,13 +261,21 @@ export function renderGroupBody(group, data, container, context = {}, depth = 0)
       return;
     }
 
-    if (group.fields && group.fields.length > 0) {
+    let effectiveFields = group.fields;
+    if ((!effectiveFields || effectiveFields.length === 0) && (!group.groups || group.groups.length === 0) && group.key && !group.content) {
+      const targetObj = getValueByPath(localProps, group.key);
+      if (targetObj && typeof targetObj === 'object' && !Array.isArray(targetObj)) {
+        effectiveFields = Object.keys(targetObj);
+      }
+    }
+
+    if (effectiveFields && effectiveFields.length > 0) {
       const useGrid = group.tableLayout === 'grid' || group.layout === 'grid' || context.sectionLayout === 'grid' || window.reportDisposition === 'grid';
       const tableEl = useGrid
-        ? renderTableGridLayout(group.fields, localProps, group.key, serviceName, ctx, group, depth)
+        ? renderTableGridLayout(effectiveFields, localProps, group.key, serviceName, ctx, group, depth)
         : (group.tableLayout === 'column'
-            ? renderTableColumnLayout(group.fields, localProps, group.key, serviceName, ctx)
-            : renderTableRowLayout(group.fields, localProps, group.key, serviceName, ctx, group));
+            ? renderTableColumnLayout(effectiveFields, localProps, group.key, serviceName, ctx)
+            : renderTableRowLayout(effectiveFields, localProps, group.key, serviceName, ctx, group));
 
       innerContainer.appendChild(tableEl);
     }

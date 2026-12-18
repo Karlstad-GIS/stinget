@@ -58,6 +58,68 @@
   display: none;
 }
 
+.portal-quickfacts-rail:has(.quickfact-chip) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  grid-column: 1 / -1;
+  order: -1;
+  background: var(--bg-section);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-main);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.quickfacts-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-family-header);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.quickfacts-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quickfact-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  transition: var(--transition-fast);
+}
+
+.quickfact-chip:hover {
+  border-color: var(--border-hover);
+}
+
+.quickfact-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+
+.quickfact-value {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
 body.page-cockpit .app-container {
   max-width: 1800px;
   width: 100%;

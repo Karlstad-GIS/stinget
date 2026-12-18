@@ -41,8 +41,8 @@
         },
         "layers": [
           {
-            "id": "bgkarta",
-            "name": "BGkarta",
+            "id": "bakgrund",
+            "name": "bakgrundskarta",
             "title": "Bakgrundskarta",
             "source": "geoserver",
             "type": "WMS",
