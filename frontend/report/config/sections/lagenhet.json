@@ -1,6 +1,6 @@
 {
   "name": "lagenhet",
-  "title": "Befolkningsuppgifter (KID)",
+  "title": "Lägenheter",
   "service": "lagenhet",
   "expanded": true,
   "expandable": true,
@@ -13,31 +13,35 @@
       "expandable": false,
       "items": [
         {
-          "key": "antal_folkbokforda",
-          "title": "Folkbokförda på fastigheten",
+          "key": "antal_lagenheter",
+          "title": "Antal lägenheter på fastigheten",
           "unit": "st",
           "variant": "green"
         }
       ]
     },
     {
-      "title": "Folkbokförda personer",
+      "title": "Sammanfattning per byggnad",
       "type": "array",
-      "key": "records",
-      "hideIfEmpty": false,
-      "arrayLayout": "flyout",
-      "titleField": "Namn",
-      "tableLayout": "row",
+      "key": "per_byggnad",
+      "arrayLayout": "table",
       "expandable": false,
       "fields": [
-        { "key": "Namn", "title": "Namn" },
-        { "key": "Alder", "title": "Ålder", "unit": "år", "hideIfEmpty": true },
-        { "key": "PNR", "title": "Personnummer", "hideIfEmpty": true },
-        {
-          "title": "Adress",
-          "expression": "{{Bostadsadress}}, {{Postnummer}} {{Postort}}"
-        },
-        { "key": "Fastighet", "title": "Fastighet", "hideIfEmpty": true }
+        { "key": "byggnad_uuid", "title": "Byggnads-UUID" },
+        { "key": "antal", "title": "Antal lägenheter", "unit": "st" }
+      ]
+    },
+    {
+      "title": "Lägenhetsförteckning",
+      "type": "array",
+      "key": "records",
+      "hideIfEmpty": true,
+      "arrayLayout": "table",
+      "expandable": false,
+      "fields": [
+        { "key": "UuidLagenhet", "title": "Lägenhets-UUID", "hideIfEmpty": true },
+        { "key": "Lagenhetskategori", "title": "Kategori", "hideIfEmpty": true },
+        { "key": "UuidByggnad", "title": "Byggnads-UUID", "hideIfEmpty": true }
       ]
     }
   ]

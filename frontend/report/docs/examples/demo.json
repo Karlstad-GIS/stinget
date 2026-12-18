@@ -1,8 +1,6 @@
 {
   "template": {
     "title": "Demorapport",
-    "pageLayout": "page-3col",
-    "defaultStyle": "style-structured",
     "settings": {
       "brandTitle": "STINGET",
       "brandSubtitle": "Fastighetsrapport (Demo)",
@@ -35,6 +33,10 @@
         {
           "title": "Lägenheter",
           "expression": "{{lagenhet.antal_lagenheter}} st"
+        },
+        {
+          "title": "Folkbokförda",
+          "expression": "{{befolkning.antal_folkbokforda}} st"
         }
       ]
     },
@@ -42,41 +44,106 @@
       {
         "name": "overview",
         "title": "Översikt",
-        "icon": "fa-solid fa-house",
+        "service": "fastighetsamfallighet",
+        "layout": "bento",
+        "expandable": false,
+        "showTitle": false,
         "groups": [
           {
+            "span": 12,
+            "frameless": true,
+            "expandable": false,
+            "showTitle": false,
+            "type": "html",
+            "content": "<h1>{{fastighetsattribut.trakt}} {{fastighetsattribut.block}}:{{fastighetsattribut.enhet}}</h1><p style='color: var(--text-muted); margin-top: 4px;'>Fiktiv demorapport • Status: {{fastighetsattribut.status}}</p>"
+          },
+          {
+            "span": 12,
             "title": "Nyckeltal",
             "type": "kpi",
+            "showTitle": false,
+            "frameless": true,
+            "expandable": false,
             "items": [
               {
                 "title": "Total areal",
-                "expression": "{{ fastighetsamfallighet.features.0.properties.fastighetsattribut.totalareal }}",
+                "key": "features.0.properties.fastighetsattribut.totalareal",
                 "unit": "m²",
-                "variant": "blue"
+                "variant": "teal"
               },
               {
                 "title": "Byggnader",
                 "expression": "{{ byggnad.features.length }}",
                 "unit": "st",
-                "variant": "teal"
+                "variant": "purple",
+                "target": "#byggnad"
               },
               {
                 "title": "Lägenheter",
                 "expression": "{{ lagenhet.antal_lagenheter }}",
                 "unit": "st",
-                "variant": "green"
+                "variant": "green",
+                "target": "#lagenhet"
+              },
+              {
+                "title": "Folkbokförda",
+                "expression": "{{ befolkning.antal_folkbokforda }}",
+                "unit": "st",
+                "variant": "teal",
+                "target": "#befolkning"
+              },
+              {
+                "title": "Arkivärenden",
+                "expression": "{{ iipax.antal_arenden }}",
+                "unit": "st",
+                "variant": "amber",
+                "target": "#iipax"
               }
             ]
           },
           {
+            "span": 6,
+            "type": "map",
+            "title": "Översiktskarta",
+            "showTitle": false,
+            "expandable": false,
+            "height": 280
+          },
+          {
+            "span": 6,
             "title": "Basfakta",
-            "service": "fastighetsamfallighet",
-            "path": "features.0.properties.fastighetsattribut",
+            "expandable": false,
+            "tableLayout": "row",
             "fields": [
-              { "key": "trakt", "title": "Trakt" },
-              { "key": "block", "title": "Block" },
-              { "key": "enhet", "title": "Enhet" },
-              { "key": "totalareal", "title": "Total areal (m²)" }
+              {
+                "title": "Fastighetsbeteckning",
+                "expression": "{{fastighetsattribut.trakt}} {{fastighetsattribut.block}}:{{fastighetsattribut.enhet}}"
+              },
+              {
+                "key": "fastighetsattribut.status",
+                "title": "Status",
+                "renderAs": "badge",
+                "variant": "green"
+              },
+              {
+                "key": "fastighetsattribut.totalareal",
+                "title": "Total areal",
+                "type": "area"
+              },
+              {
+                "key": "fastighetsattribut.totalLandareal",
+                "title": "Landareal",
+                "type": "area"
+              },
+              {
+                "key": "fastighetsattribut.kommunnamn",
+                "title": "Kommun"
+              },
+              {
+                "key": "fastighetsattribut.senasteAndringAllmannaDelen",
+                "title": "Senast ändrad",
+                "type": "date"
+              }
             ]
           }
         ]
@@ -84,32 +151,183 @@
       {
         "name": "byggnad",
         "title": "Byggnader",
-        "icon": "fa-solid fa-building",
         "service": "byggnad",
+        "layout": "split",
+        "arrayLayout": "inspector",
+        "titleTemplate": "Byggnad {byggnadsattribut.husnummer} – {byggnadsattribut.byggnadsnamn}",
+        "arrayTitle": "Byggnad",
+        "expandable": false,
         "groups": [
           {
-            "title": "Byggnadsförteckning",
-            "path": "features",
+            "pane": "main",
+            "title": "Byggnadsfakta",
+            "expandable": false,
+            "tableLayout": "grid",
+            "columns": 2,
             "fields": [
-              { "key": "properties.byggnadsattribut.huvudbyggnad", "title": "Huvudbyggnad" },
-              { "key": "properties.byggnadsattribut.nybyggnadsar", "title": "Byggnadsår" },
-              { "key": "properties.byggnadsandamal.0.andamalstyp", "title": "Ändamål" }
+              { "key": "byggnadsattribut.husnummer", "title": "Husnummer" },
+              { "key": "byggnadsattribut.byggnadsnamn", "title": "Byggnadsnamn", "hideIfEmpty": true },
+              { "key": "byggnadsattribut.huvudbyggnad", "title": "Huvudbyggnad", "type": "boolean" },
+              { "key": "byggnadsattribut.nybyggnadsar", "title": "Nybyggnadsår", "type": "text" },
+              { "key": "byggnadsattribut.vaningsplan", "title": "Våningsplan" },
+              { "key": "byggnadsattribut.boarea", "title": "Boarea", "type": "area", "hideIfEmpty": true }
+            ],
+            "groups": [
+              {
+                "title": "Byggnadsändamål",
+                "type": "array",
+                "key": "byggnadsandamal",
+                "arrayLayout": "table",
+                "expanded": true,
+                "expandable": false,
+                "fields": [
+                  { "key": "andamal", "title": "Ändamål" },
+                  { "key": "typ", "title": "Typ" },
+                  { "key": "huvudandamal", "title": "Huvudändamål", "type": "boolean" },
+                  { "key": "totalBoarea", "title": "Total boarea", "type": "area", "hideIfEmpty": true }
+                ]
+              },
+              {
+                "title": "Kopplade adresser",
+                "type": "array",
+                "key": "belagenhetsadressreferens",
+                "arrayLayout": "table",
+                "expandable": false,
+                "hideIfEmpty": true,
+                "fields": [
+                  { "key": "beteckning", "title": "Adress" }
+                ]
+              }
             ]
+          },
+          {
+            "pane": "sidebar",
+            "type": "map",
+            "title": "Byggnadens läge",
+            "expandable": false,
+            "height": 260
           }
         ]
       },
       {
         "name": "lagenhet",
         "title": "Lägenheter",
-        "icon": "fa-solid fa-door-open",
         "service": "lagenhet",
+        "expandable": false,
         "groups": [
           {
+            "type": "kpi",
+            "title": "Sammanfattning",
+            "showTitle": false,
+            "frameless": true,
+            "expandable": false,
+            "items": [
+              {
+                "key": "antal_lagenheter",
+                "title": "Totalt antal lägenheter",
+                "unit": "st",
+                "variant": "green"
+              }
+            ]
+          },
+          {
             "title": "Sammanfattning per byggnad",
-            "path": "per_byggnad",
+            "type": "array",
+            "key": "per_byggnad",
+            "arrayLayout": "table",
+            "expandable": false,
             "fields": [
               { "key": "byggnad_uuid", "title": "Byggnads-UUID" },
-              { "key": "antal", "title": "Antal lägenheter" }
+              { "key": "antal", "title": "Antal lägenheter", "unit": "st" }
+            ]
+          },
+          {
+            "title": "Lägenhetsförteckning",
+            "type": "array",
+            "key": "records",
+            "arrayLayout": "table",
+            "expandable": false,
+            "fields": [
+              { "key": "Lagenhetsnummer", "title": "Lägenhetsnummer" },
+              { "key": "Lagenhetskategori", "title": "Kategori" },
+              { "key": "AntalRum", "title": "Antal rum", "unit": "rok" },
+              { "key": "Bostadsarea", "title": "Bostadsarea", "type": "area" },
+              { "key": "Kokstyp", "title": "Kökstyp" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "befolkning",
+        "title": "Folkbokföring",
+        "service": "befolkning",
+        "expandable": false,
+        "groups": [
+          {
+            "type": "kpi",
+            "title": "Sammanfattning",
+            "showTitle": false,
+            "frameless": true,
+            "expandable": false,
+            "items": [
+              {
+                "key": "antal_folkbokforda",
+                "title": "Folkbokförda på fastigheten",
+                "unit": "st",
+                "variant": "teal"
+              }
+            ]
+          },
+          {
+            "title": "Folkbokförda personer",
+            "type": "array",
+            "key": "records",
+            "arrayLayout": "table",
+            "expandable": false,
+            "fields": [
+              { "key": "Namn", "title": "Namn" },
+              { "key": "Alder", "title": "Ålder", "unit": "år" },
+              {
+                "title": "Adress",
+                "expression": "{{Bostadsadress}}, {{Postnummer}} {{Postort}}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "iipax",
+        "title": "Arkivärenden",
+        "service": "iipax",
+        "expandable": false,
+        "groups": [
+          {
+            "title": "Ärenden",
+            "type": "array",
+            "key": "records",
+            "arrayLayout": "inspector",
+            "titleTemplate": "{diarienummer} – {arendemening}",
+            "expandable": false,
+            "fields": [
+              { "key": "diarienummer", "title": "Diarienummer" },
+              { "key": "arendemening", "title": "Ärendemening" },
+              { "key": "arendetyp", "title": "Ärendetyp" },
+              { "key": "arendestatus", "title": "Status", "renderAs": "badge", "variant": "teal" },
+              { "key": "registreringsdatum", "title": "Registreringsdatum", "type": "date" },
+              { "key": "beslutsdatum", "title": "Beslutsdatum", "type": "date" }
+            ],
+            "groups": [
+              {
+                "title": "Handlingar",
+                "type": "array",
+                "key": "handlingar",
+                "arrayLayout": "table",
+                "expandable": false,
+                "fields": [
+                  { "key": "beteckning", "title": "Handling" },
+                  { "key": "handlingsdatum", "title": "Datum", "type": "date" }
+                ]
+              }
             ]
           }
         ]
@@ -118,46 +336,110 @@
   },
   "data": {
     "fastighetsamfallighet": {
+      "type": "FeatureCollection",
       "features": [
         {
           "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [414975, 6583380],
+                [415025, 6583380],
+                [415025, 6583420],
+                [414975, 6583420],
+                [414975, 6583380]
+              ]
+            ]
+          },
           "properties": {
+            "objektidentitet": "00000000-0000-0000-0000-000000000000",
             "fastighetsattribut": {
               "trakt": "EXEMPELSTADEN",
               "block": "1",
               "enhet": "42",
-              "totalareal": 1450
+              "status": "Gällande",
+              "kommunnamn": "Exempelkommun",
+              "totalareal": 2000,
+              "totalLandareal": 2000,
+              "senasteAndringAllmannaDelen": "2024-05-14"
             }
           }
         }
       ]
     },
     "byggnad": {
+      "type": "FeatureCollection",
       "features": [
         {
           "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [414984, 6583392],
+                [415006, 6583392],
+                [415006, 6583412],
+                [414984, 6583412],
+                [414984, 6583392]
+              ]
+            ]
+          },
           "properties": {
             "objektidentitet": "00000000-0000-0000-0000-000000000001",
             "byggnadsattribut": {
-              "huvudbyggnad": "Ja",
-              "nybyggnadsar": 1984
+              "husnummer": "1",
+              "byggnadsnamn": "Huvudbyggnad",
+              "huvudbyggnad": true,
+              "nybyggnadsar": 1984,
+              "vaningsplan": 3,
+              "boarea": 430
             },
             "byggnadsandamal": [
-              { "andamalstyp": "Flerbostadshus" }
+              {
+                "andamal": "Bostad",
+                "typ": "Flerbostadshus",
+                "huvudandamal": true,
+                "totalBoarea": 430
+              }
+            ],
+            "belagenhetsadressreferens": [
+              { "beteckning": "Exempelgatan 12 A" },
+              { "beteckning": "Exempelgatan 12 B" }
             ]
           }
         },
         {
           "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [415011, 6583386],
+                [415021, 6583386],
+                [415021, 6583396],
+                [415011, 6583396],
+                [415011, 6583386]
+              ]
+            ]
+          },
           "properties": {
             "objektidentitet": "00000000-0000-0000-0000-000000000002",
             "byggnadsattribut": {
-              "huvudbyggnad": "Nej",
-              "nybyggnadsar": 1995
+              "husnummer": "2",
+              "byggnadsnamn": "Gårdshus / förråd",
+              "huvudbyggnad": false,
+              "nybyggnadsar": 1995,
+              "vaningsplan": 1
             },
             "byggnadsandamal": [
-              { "andamalstyp": "Komplementbyggnad" }
-            ]
+              {
+                "andamal": "Komplementbyggnad",
+                "typ": "Förråd och cykelförråd",
+                "huvudandamal": true
+              }
+            ],
+            "belagenhetsadressreferens": []
           }
         }
       ]
@@ -176,7 +458,121 @@
           "per_typ": { "Vanlig bostad": 6 }
         }
       ],
-      "records": []
+      "records": [
+        {
+          "UuidLagenhet": "10000000-0000-0000-0000-000000000001",
+          "UuidByggnad": "00000000-0000-0000-0000-000000000001",
+          "Lagenhetsnummer": "1001",
+          "Lagenhetskategori": "Vanlig bostad",
+          "AntalRum": 2,
+          "Bostadsarea": 62,
+          "Kokstyp": "Kök"
+        },
+        {
+          "UuidLagenhet": "10000000-0000-0000-0000-000000000002",
+          "UuidByggnad": "00000000-0000-0000-0000-000000000001",
+          "Lagenhetsnummer": "1002",
+          "Lagenhetskategori": "Vanlig bostad",
+          "AntalRum": 3,
+          "Bostadsarea": 81,
+          "Kokstyp": "Kök"
+        },
+        {
+          "UuidLagenhet": "10000000-0000-0000-0000-000000000003",
+          "UuidByggnad": "00000000-0000-0000-0000-000000000001",
+          "Lagenhetsnummer": "1101",
+          "Lagenhetskategori": "Vanlig bostad",
+          "AntalRum": 2,
+          "Bostadsarea": 62,
+          "Kokstyp": "Kök"
+        },
+        {
+          "UuidLagenhet": "10000000-0000-0000-0000-000000000004",
+          "UuidByggnad": "00000000-0000-0000-0000-000000000001",
+          "Lagenhetsnummer": "1102",
+          "Lagenhetskategori": "Vanlig bostad",
+          "AntalRum": 3,
+          "Bostadsarea": 81,
+          "Kokstyp": "Kök"
+        },
+        {
+          "UuidLagenhet": "10000000-0000-0000-0000-000000000005",
+          "UuidByggnad": "00000000-0000-0000-0000-000000000001",
+          "Lagenhetsnummer": "1201",
+          "Lagenhetskategori": "Vanlig bostad",
+          "AntalRum": 2,
+          "Bostadsarea": 64,
+          "Kokstyp": "Kokvrå"
+        },
+        {
+          "UuidLagenhet": "10000000-0000-0000-0000-000000000006",
+          "UuidByggnad": "00000000-0000-0000-0000-000000000001",
+          "Lagenhetsnummer": "1202",
+          "Lagenhetskategori": "Vanlig bostad",
+          "AntalRum": 3,
+          "Bostadsarea": 80,
+          "Kokstyp": "Kök"
+        }
+      ]
+    },
+    "befolkning": {
+      "status": "success",
+      "source": "FB KID",
+      "antal_folkbokforda": 3,
+      "records": [
+        {
+          "Namn": "Anna Exempel",
+          "Alder": 42,
+          "Bostadsadress": "Exempelgatan 12 A lgh 1001",
+          "Postnummer": "123 45",
+          "Postort": "EXEMPELSTAD"
+        },
+        {
+          "Namn": "Erik Testsson",
+          "Alder": 38,
+          "Bostadsadress": "Exempelgatan 12 A lgh 1102",
+          "Postnummer": "123 45",
+          "Postort": "EXEMPELSTAD"
+        },
+        {
+          "Namn": "Maria Demo",
+          "Alder": 67,
+          "Bostadsadress": "Exempelgatan 12 B lgh 1201",
+          "Postnummer": "123 45",
+          "Postort": "EXEMPELSTAD"
+        }
+      ]
+    },
+    "iipax": {
+      "status": "success",
+      "source": "iipax archive",
+      "antal_arenden": 2,
+      "antal_handlingar": 3,
+      "records": [
+        {
+          "diarienummer": "BYGG 2021-00142",
+          "arendemening": "Inglasning av balkonger på huvudbyggnad",
+          "arendetyp": "Bygglov",
+          "arendestatus": "Avslutat",
+          "registreringsdatum": "2021-03-10",
+          "beslutsdatum": "2021-04-22",
+          "handlingar": [
+            { "beteckning": "Fasadritning söder", "handlingsdatum": "2021-03-10" },
+            { "beteckning": "Beslut om bygglov", "handlingsdatum": "2021-04-22" }
+          ]
+        },
+        {
+          "diarienummer": "BYGG 1995-00087",
+          "arendemening": "Nybyggnad av komplementbyggnad (förråd)",
+          "arendetyp": "Bygglov",
+          "arendestatus": "Avslutat",
+          "registreringsdatum": "1995-05-02",
+          "beslutsdatum": "1995-06-15",
+          "handlingar": [
+            { "beteckning": "Situationsplan", "handlingsdatum": "1995-05-02" }
+          ]
+        }
+      ]
     }
   }
 }

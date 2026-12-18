@@ -42,6 +42,8 @@
       "description": "Rapportens beteende. Alla värden är valfria; utelämnade värden får standard.",
       "properties": {
         "quickFilter": { "type": "boolean", "default": true, "description": "Visa sökrutan som filtrerar rapporten i sidomenyn." },
+        "entityParam": { "type": "string", "default": "fastighet", "description": "URL- och API-parameter för företeelsen som rapporten gäller (t.ex. 'fastighet' eller 'plan')." },
+        "entityLabel": { "type": "string", "default": "Fastighet", "description": "Visningsnamn för företeelsen i gränssnittet (t.ex. 'Fastighet' eller 'Detaljplan')." },
         "brandTitle": { "type": "string", "default": "Rapport", "description": "Rubrik i sidhuvudet (och fliktitel)." },
         "brandSubtitle": { "type": "string", "default": "", "description": "Underrubrik i sidhuvudet." },
         "logoUrl": { "type": "string", "default": "", "description": "Logotyp i sidhuvudet: relativ sökväg, https-URL eller data:image. Utan värde visas standardikonen." },
@@ -75,7 +77,7 @@
                 "type": "object",
                 "properties": {
                   "id": { "type": "string", "description": "Vårt eget namn på lagret, används i background, overlays och baseLayer. Utelämnat = name. \"osm\" är reserverat." },
-                  "name": { "type": "string", "description": "Lagrets namn på servern (WMS LAYERS), t.ex. webbkartan:webbkarta_mf_skola. Krävs för WMS." },
+                  "name": { "type": "string", "description": "Lagrets namn på servern (WMS LAYERS), t.ex. workspace:bakgrundskarta. Krävs för WMS." },
                   "title": { "type": "string", "description": "Visningsnamn i kartans lagerväljare." },
                   "source": { "type": "string", "description": "Namn på en källa i sources." },
                   "type": { "type": "string", "enum": ["WMS", "XYZ"], "default": "WMS", "description": "WMS eller XYZ (kakelserver med {z}/{x}/{y} i källans url)." },
