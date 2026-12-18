@@ -1,0 +1,11 @@
+{
+  "name": "stinget-templatebuilder",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "test:browser": "python test/browser/run.py",
+    "validate:config": "node tools/validate-config.js"
+  }
+}

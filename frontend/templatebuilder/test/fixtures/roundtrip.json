@@ -1,0 +1,86 @@
+{
+  "t": {
+    "pageLayout": "page-classic",
+    "defaultStyle": "style-compact",
+    "defaultDisposition": "grid",
+    "settings": {
+      "quickFilter": false,
+      "startView": "tabs",
+      "printTitle": "X",
+      "printSubtitle": "Y",
+      "map": {
+        "projectionCode": "EPSG:3008",
+        "center": [
+          150000,
+          6585000
+        ],
+        "home": [
+          120000,
+          6550000,
+          190000,
+          6630000
+        ],
+        "zoom": 12,
+        "background": "bg",
+        "overlays": [
+          "skola"
+        ],
+        "sources": {
+          "geoserver": {
+            "url": "//example.com/geoserver/ows",
+            "version": "1.1.0"
+          }
+        },
+        "layers": [
+          {
+            "id": "bg",
+            "name": "bakgrundskarta",
+            "title": "Bakgrund",
+            "source": "geoserver",
+            "type": "WMS",
+            "group": "background"
+          },
+          {
+            "id": "skola",
+            "name": "lager:skola",
+            "title": "Skola",
+            "source": "geoserver",
+            "type": "WMS",
+            "group": "overlay",
+            "attribution": "© Test"
+          }
+        ]
+      }
+    },
+    "sections": [
+      {
+        "name": "s",
+        "title": "S",
+        "service": "kulprog",
+        "showTitle": false,
+        "layout": "split",
+        "groups": [
+          {
+            "title": "G",
+            "span": 6,
+            "columns": 3,
+            "pane": "sidebar",
+            "tableLayout": "grid",
+            "fields": [
+              {
+                "key": "status",
+                "showTitle": false,
+                "fullWidth": true,
+                "linkText": "Visa",
+                "urlPrefix": "https://x/",
+                "unit": "m²",
+                "title": "Status"
+              },
+              "fastighet"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

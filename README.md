@@ -6,9 +6,10 @@ Stinget är en modulär lösning för behörighetsstyrd registeråtkomst, attrib
 
 ```text
 stinget/
-├── backend/           # Origo Server-modul (kopieras till origo-server/handlers/stinget/)
+├── backend/                     # Origo Server-modul (kopieras till origo-server/handlers/stinget/)
 └── frontend/
-    └── report/        # Fristående rapport-GUI (publiceras på webbserver)
+    ├── report/                  # Fristående rapport-GUI (publiceras på produktionswebbserver)
+    └── templatebuilder/         # Visuell mallbyggare (valfritt admin-/utvecklingsverktyg)
 ```
 
 ## Delar
@@ -23,6 +24,9 @@ stinget/
    - Konfigurationsdriven webbklient i vanilla ES-moduler (ingen byggprocess).
    - `$ref`-uppdelade JSON-mallar, OpenLayers-kartor (`EPSG:3006`), KPI-kort, tabeller, bildgallerier, fritextfilter, utskrifts-/PDF-layout och behörighetsstyrd Excel-export.
    - Provkör direkt utan backend via `frontend/report/index.html?demo=demo`.
+
+3. **[Frontend – Mallbyggare (`frontend/templatebuilder/`)](frontend/templatebuilder/README.md)**
+   - Visuellt verktyg för att bygga, validera och förhandsvisa JSON-mallar mot `frontend/report/` utan duplicering av gemensamma filer.
 
 ## Snabbstart
 - Läs **[backend/README.md](backend/README.md)** för installation i Origo Server och behörighetskonfiguration.

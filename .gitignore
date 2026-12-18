@@ -16,8 +16,10 @@ frontend/report/config/report.js
 frontend/report/config/templates.json
 frontend/report/config-local/
 
-# Node, temporära filer & OS
+# Node, Python, temporära filer & OS
 node_modules/
+__pycache__/
+*.pyc
 tmp/
 *.log
 .DS_Store

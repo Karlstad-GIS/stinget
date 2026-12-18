@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stinget – Mallbyggare</title>
+    <link rel="stylesheet" href="../report/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/templatebuilder.css">
+    <link rel="stylesheet" href="../report/css/report.css">
+  </head>
+  <body>
+    <div id="left-panel" class="panel">
+      <div class="panel-header-row">
+        <span class="panel-title-text"><i class="fa-solid fa-layer-group"></i> Tillgängliga Attribut</span>
+        <button id="toggle-sidebar-btn" class="icon-toggle-btn" title="Fäll ihop/expandera panelen">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <details id="schema-selector-details" class="sidebar-collapsible" open>
+        <summary class="sidebar-summary">
+          <span><i class="fa-solid fa-database"></i> Schemakällor</span>
+        </summary>
+        <div class="sidebar-details-content">
+          <div id="schema-selection-container"></div>
+          <button id="load-schemas-btn" class="primary-btn"><i class="fa-solid fa-cloud-arrow-down"></i> Ladda scheman</button>
+        </div>
+      </details>
+
+      <div class="tree-search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="filter-properties" placeholder="Sök attribut..." aria-label="Sök egenskaper">
+      </div>
+
+      <div id="available-properties-container">
+        <ul id="available-properties-tree"></ul>
+      </div>
+    </div>
+
+    <!-- Floating Expand Button when Sidebar is collapsed -->
+    <button id="expand-sidebar-floating-btn" class="floating-expand-btn" style="display: none;" title="Öppna attributpanelen">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div id="right-panel" class="panel">
+      <!-- Top Bar: Single clean row with tabs, validation status, theme toggle and file actions -->
+      <div class="builder-top-bar">
+        <div class="view-mode-tabs" role="tablist">
+          <button id="tab-workspace-btn" class="tab-btn active" role="tab"><i class="fa-solid fa-wrench"></i> Bygg</button>
+          <button id="tab-split-btn" class="tab-btn" role="tab"><i class="fa-solid fa-table-columns"></i> Med förhandsvisning</button>
+          <button id="tab-json-btn" class="tab-btn" role="tab"><i class="fa-solid fa-code"></i> JSON</button>
+        </div>
+
+        <div class="top-bar-status">
+          <div id="template-validation-badge" class="validation-badge" title="Klicka för valideringsdetaljer">
+            <i class="fa-solid fa-circle-check"></i> <span>Giltig mall</span>
+          </div>
+          <div id="autosave-status-badge" class="autosave-badge" title="Status för automatisk sparning i webbläsaren">
+            <i class="fa-solid fa-floppy-disk"></i> <span>Sparad</span>
+          </div>
+        </div>
+
+        <div class="top-bar-actions">
+          <button id="undo-btn" class="icon-btn" title="Ångra senaste ändring (Ctrl+Z)" aria-label="Ångra" disabled><i class="fa-solid fa-arrow-rotate-left"></i></button>
+          <button id="redo-btn" class="icon-btn" title="Gör om (Ctrl+Y)" aria-label="Gör om" disabled><i class="fa-solid fa-arrow-rotate-right"></i></button>
+
+          <input type="file" id="import-config-file-input" accept=".json" style="display: none;">
+          <button id="import-config-trigger-btn" class="action-btn" title="Importera JSON-konfiguration">
+            <i class="fa-solid fa-file-import"></i> Importera
+          </button>
+          <button id="download-config-btn" class="action-btn action-btn-success" title="Ladda ner JSON-fil">
+            <i class="fa-solid fa-download"></i> Ladda ner
+          </button>
+          <button id="export-config-btn" class="action-btn" style="display: none;">Generate Config</button>
+
+          <div class="dropdown">
+            <button type="button" class="dropdown-toggle" title="Fler val" aria-haspopup="menu"><i class="fa-solid fa-ellipsis"></i></button>
+            <div class="dropdown-menu" role="menu">
+              <button id="theme-toggle-btn" type="button" class="dropdown-item" role="menuitem" title="Växla mellan mörkt och ljust läge">
+                <i class="fa-solid fa-moon"></i> <span>Mörkt läge</span>
+              </button>
+              <button id="reset-draft-btn" type="button" class="dropdown-item danger" role="menuitem" title="Återställ arbetsytan till förvald standardmall" style="display: none;">
+                <i class="fa-solid fa-rotate-left"></i> <span>Återställ standardmall</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="builder-main-container">
+        <!-- WORKSPACE TAB -->
+        <div id="config-workspace-wrapper">
+          <section id="template-panel" class="template-panel">
+            <div class="template-panel-head">
+              <label for="template-name-input">Mall</label>
+              <input type="text" id="template-name-input" value="default" placeholder="default">
+              <button id="template-panel-toggle" type="button" class="link-btn" aria-expanded="false">
+                <i class="fa-solid fa-sliders"></i> Mallinställningar <i class="fa-solid fa-chevron-down chevron"></i>
+              </button>
+            </div>
+
+            <div class="template-panel-body" hidden>
+              <nav class="pane-tabs" role="tablist">
+                <button type="button" data-pane-tab="look" role="tab">Utseende</button>
+                <button type="button" data-pane-tab="report" role="tab">Rapport</button>
+                <button type="button" data-pane-tab="maps" role="tab">Kartor</button>
+                <button type="button" data-pane-tab="facts" role="tab">Snabbfakta</button>
+                <button type="button" data-pane-tab="exports" role="tab">Export</button>
+              </nav>
+
+              <div data-pane="look" class="settings-grid">
+                <label>Rubrik i sidhuvudet <input type="text" id="setting-brandTitle"></label>
+                <label>Underrubrik <input type="text" id="setting-brandSubtitle"></label>
+                <label>Logotyp (URL) <input type="text" id="setting-logoUrl" placeholder="https://… eller ./logo.svg"></label>
+                <label>Accentfärg <input type="text" id="setting-accentColor" placeholder="#0d9488"></label>
+              </div>
+
+              <div data-pane="report" class="settings-grid" hidden>
+                <label>Startläge
+                  <select id="setting-startView"><option value="list">Lista</option><option value="tabs">Flikar</option></select>
+                </label>
+                <label class="check-label"><input type="checkbox" id="setting-quickFilter" checked> Sökruta i sidomenyn</label>
+                <label>Utskrift, rubrik <input type="text" id="setting-printTitle"></label>
+                <label>Utskrift, underrubrik <input type="text" id="setting-printSubtitle"></label>
+                <label>Objektparameter <input type="text" id="setting-entityParam" placeholder="fastighet"></label>
+                <label>Objektetikett <input type="text" id="setting-entityLabel" placeholder="Fastighet"></label>
+              </div>
+
+              <div data-pane="maps" id="map-settings" hidden>
+                <div class="settings-grid">
+                  <label>Koordinatsystem <select id="setting-map-projectionCode"></select></label>
+                  <label>Geometrins koordinatsystem <select id="setting-map-dataProjection"></select></label>
+                  <label>Startläge, center <input type="text" id="setting-map-center" placeholder="x, y"></label>
+                  <label>Startutsnitt, home <input type="text" id="setting-map-home" placeholder="minX, minY, maxX, maxY"></label>
+                  <label>Standardzoom <input type="number" id="setting-map-zoom" min="0" max="21"></label>
+                  <label>Standardbakgrund <select id="setting-map-background"></select></label>
+                </div>
+                <h5>Källor</h5>
+                <div id="setting-map-sources" class="settings-list"></div>
+                <h5>Lager <small>(OpenStreetMap finns alltid som bakgrund)</small></h5>
+                <div id="setting-map-layers" class="settings-list"></div>
+                <h5>Överlägg som alltid visas på alla kartor</h5>
+                <div id="setting-map-overlays" class="settings-checks"></div>
+              </div>
+
+              <div data-pane="facts" hidden>
+                <p class="pane-hint">Snabbfakta visas i sidopanelen. Uttrycken kan använda tjänsternas data, t.ex. <code>{{kulprog.byggnader.length}} st</code>.</p>
+                <div id="setting-quickFacts" class="settings-list"></div>
+              </div>
+
+              <div data-pane="exports" hidden>
+                <p class="pane-hint">Exportknappar läggs i sektionen vars tjänst matchar. Grupperna styr vem som ser knappen.</p>
+                <div id="setting-exports" class="settings-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="builder-creation-bar">
+            <button id="add-page-btn" class="btn-create"><i class="fa-solid fa-plus"></i> Ny sektion</button>
+            <button id="add-ref-section-btn" class="btn-create btn-create-secondary" title="Lägg till en sektion som pekar på en modulfil (sections/namn.json)"><i class="fa-solid fa-folder-plus"></i> Infoga modul ($ref)</button>
+          </div>
+
+          <div id="config-workspace"></div>
+        </div>
+
+        <!-- LIVE PREVIEW TAB / SPLIT PANE -->
+        <div id="live-preview-wrapper" style="display: none;">
+          <div class="live-preview-toolbar">
+            <div class="preview-title-badge">⚡ Live Rapportförhandsvisning</div>
+            <div class="simulator-controls">
+              <span class="sim-label">Simulera poster:</span>
+              <button class="sim-btn" data-count="2">2 st</button>
+              <button class="sim-btn active" data-count="6">6 st</button>
+              <button class="sim-btn" data-count="12">12 st</button>
+            </div>
+            <button id="refresh-preview-btn" class="preview-refresh-btn"><i class="fa-solid fa-rotate"></i> Slumpa mockdata</button>
+          </div>
+          <iframe id="live-preview-frame" class="live-preview-frame" src="../report/index.html?preview=1" title="Förhandsvisning av rapporten"></iframe>
+        </div>
+
+        <!-- JSON CODE TAB -->
+        <div id="json-view-wrapper" style="display: none;">
+          <div class="json-view-toolbar">
+            <span class="json-title"><i class="fa-solid fa-code"></i> Genererad JSON Konfiguration</span>
+            <button id="copy-json-btn" class="action-btn"><i class="fa-solid fa-copy"></i> Kopiera till urklipp</button>
+          </div>
+          <textarea id="output-config" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      import { initializeTemplateBuilder } from './js/templatebuilder/main.js';
+      document.addEventListener('DOMContentLoaded', initializeTemplateBuilder);
+    </script>
+  </body>
+</html>
