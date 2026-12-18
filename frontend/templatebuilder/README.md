@@ -9,16 +9,17 @@ Stinget Template Builder är ett fristående webbgränssnitt (vanilla ES-moduler
 - **Import / Export & autospar:** Importera befintliga mallar, ångra/gör om (`Ctrl+Z`/`Ctrl+Y`) och ladda ner färdig JSON.
 
 ## Kom igång
-1. Servera mappen `frontend/` via en lokal webbserver (t.ex. `python -m http.server 4322` i `frontend/`), så att både `report/` och `templatebuilder/` ligger bredvid varandra.
+1. Servera mappen `frontend/` via en lokal webbserver (t.ex. `python -m http.server 4322` i `frontend/`), så att `report/` och `templatebuilder/` ligger bredvid varandra.
 2. Öppna `http://localhost:4322/templatebuilder/templatebuilder.html` i webbläsaren.
-3. Om `frontend/report` ligger på en annan sökväg, ändra `REPORT_BASE_URL` i `config/templatebuilder.js`.
+3. Sökvägen till förhandsvisning och JSON-scheman kan vid behov anpassas via `REPORT_BASE_URL` i `config/templatebuilder.js`.
 
 > **Tips vid driftsättning:** I produktion räcker det att publicera `frontend/report/`. `frontend/templatebuilder/` är ett administratörs- och utvecklingsverktyg som med fördel körs lokalt eller på en intern server.
 
-## Tester
+## Tester och validering
 ```bash
 cd frontend/templatebuilder
-npm test
+npm test                 # Enhets- och kontraktstester (Node.js)
+npm run validate:config  # Validerar mallar och sektioner i frontend/report/config/
 ```
 
 ## Mer dokumentation

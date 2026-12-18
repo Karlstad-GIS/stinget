@@ -1,16 +1,16 @@
-# 📘 Stinget Mall- & Rapportkonfiguration – Komplett Guide
+# Stinget Mall- & Rapportkonfiguration – Komplett Guide
 
-Denna guide beskriver hur rapportmallar (`template.json` och sektionsfiler) byggs upp manuellt eller via TemplateBuilder. Mallmotorn stödjer dynamiska API-strukturer, adaptiva dispositioner, modulär filuppdelning och design-tokens.
+Denna guide beskriver hur rapportmallar (`templates.json` och sektionsfiler) byggs upp manuellt eller via TemplateBuilder. Mallmotorn stödjer dynamiska API-strukturer, adaptiva dispositioner, modulär filuppdelning och design-tokens.
 
 ---
 
-## 📑 Innehållsförteckning
+## Innehållsförteckning
 1. [Översikt & Grundstruktur](#1-översikt--grundstruktur)
-2. [Helsideslayouter (Makro)](#2-helsideslayouter-makro)
+2. [Sidlayout, startläge & tema](#2-sidlayout-startläge--tema)
 3. [Modulär Struktur & $ref-uppdelning](#3-modulär-struktur--ref-uppdelning)
 4. [Sektionskonfiguration](#4-sektionskonfiguration)
 5. [Grupp- & Array-layouter (Mikro)](#5-grupp---array-layouter-mikro)
-6. [Dynamiska Objektnamn (Attribut istället för Byggnad 1)](#6-dynamiska-objektnamn)
+6. [Dynamiska Objektnamn](#6-dynamiska-objektnamn)
 7. [Fältkonfiguration & Formatering](#7-fältkonfiguration--formatering)
 8. [Specialkomponenter & HTML-block](#8-specialkomponenter--html-block)
 9. [JSON Schema & Validering](#9-json-schema--validering)
@@ -19,52 +19,50 @@ Denna guide beskriver hur rapportmallar (`template.json` och sektionsfiler) bygg
 
 ## 1. Översikt & Grundstruktur
 
-En fullständig mallfil (`template.json`) styr hur data från olika API-tjänster aggregeras och presenteras.
+En mallfil (`frontend/report/config/templates.json`) innehåller en eller flera namngivna mallar (t.ex. `"default"`) som styr hur data från olika API-tjänster aggregeras och presenteras.
 
 ```json
 {
-  "title": "Fastighetsrapport Fullständig",
-  "pageLayout": "page-cockpit",
-  "defaultStyle": "style-compact",
-  "defaultDisposition": "auto",
-  "sections": [
-    { "$ref": "sections/oversikt.json" },
-    { "$ref": "sections/kulprog.json" },
-    { "$ref": "sections/befolkning.json" }
-  ]
+  "default": {
+    "title": "Fastighetsrapport",
+    "services": ["fastighetsamfallighet", "byggnad", "befolkning"],
+    "sections": [
+      { "$ref": "sections/overview.json" },
+      { "$ref": "sections/fastighetsamfallighet.json" },
+      { "$ref": "sections/byggnad.json" },
+      { "$ref": "sections/befolkning.json" }
+    ]
+  }
 }
 ```
 
 ---
 
-## 2. Helsideslayouter (Makro)
+## 2. Sidlayout, startläge & tema
 
-Egenskapen `"pageLayout"` på rotnivå styr hur hela arbetsytan och navigeringen disponeras på skärmen:
+Rapporten har en fast vänstermeny för sektioner och fullbredds arbetsyta för innehållet. Färgtemat följer automatiskt webbläsarens inställning (mörkt eller ljust läge) och växlar alltid till ljust tema vid utskrift.
 
-| Värde | Beskrivning | Lämplig för |
-| :--- | :--- | :--- |
-| `"page-cockpit"` *(Standard)* | Fast sektionsmeny till vänster (240px) + fullbredds arbetsyta för rapportinnehåll. | Breda datatunga dashboards och översikter. |
-| `"page-3col"` | 3-spalts inspektionsportal (Vänster: meny, Mitten: endast aktiv sektion, Höger: snabbfakta-kpi:er). | Detaljgranskning och enskilda ärenden. |
-| `"page-classic"` | Centrerad kolumn (1000px) med horisontell sektionsmeny i toppen. | Traditionellt dokumentflöde och långläsning. |
-| `"page-bento-macro"` | 2-kolumns makrogrid över hela skärmen. | Stora skärmar med jämna sektionslängder. |
+* **Startläge (`settings.startView`):** `"list"` *(standard – alla sektioner i följd)* eller `"tabs"` *(en sektion i taget)*. Kan även väljas direkt i URL:en med `?layout=tabs` eller `?layout=list`.
+* **Tema:** Anpassas via CSS-variabler i `frontend/report/css/base.css`.
 
 ---
 
 ## 3. Modulär Struktur & $ref-uppdelning
 
-För att slippa tusentals rader i en enda `template.json` kan varje sektion ligga i en egen fil i mappen `config/sections/`.
+För att slippa tusentals rader i en enda `templates.json` kan varje sektion ligga i en egen fil i mappen `frontend/report/config/sections/`.
 
-### Huvudfil (`config/template.json`):
+### Huvudfil (`config/templates.json`):
 ```json
 {
-  "title": "Fastighetsrapport",
-  "pageLayout": "page-cockpit",
-  "sections": [
-    { "$ref": "sections/oversikt.json" },
-    { "$ref": "sections/kulprog.json" },
-    { "$ref": "sections/befolkning.json" },
-    { "$ref": "sections/va.json" }
-  ]
+  "default": {
+    "title": "Fastighetsrapport",
+    "sections": [
+      { "$ref": "sections/overview.json" },
+      { "$ref": "sections/fastighetsamfallighet.json" },
+      { "$ref": "sections/byggnad.json" },
+      { "$ref": "sections/befolkning.json" }
+    ]
+  }
 }
 ```
 
@@ -133,7 +131,7 @@ Inom varje sektion definieras `"groups"`:
 ```
 
 ### Dispositionslägen för Arrayer (`arrayLayout`):
-- **`"auto"` (Rekommenderat)**: Renderar som rena kort i följd om antalet objekt är $\le 4$. Blir det $5$ eller fler objekt omvandlas gruppen automatiskt till en **Inspektor med interaktiv meny**.
+- **`"auto"` (Rekommenderat)**: Renderar som rena kort i följd om antalet objekt är ≤ 4. Blir det 5 eller fler objekt omvandlas gruppen automatiskt till en **sidolista med detaljvy**.
 - **`"inspector"`**: Alltid interaktiv Master-Detail meny till vänster och detaljcanvas till höger.
 - **`"cards"`**: Klassiska kort i följd under varandra.
 - **`"drawer"` / `"accordion"`**: Fällbara rader som kan öppnas/stängas per objekt.
@@ -213,7 +211,7 @@ Fält i listan `"fields"` kan anges antingen som en enkel sträng eller som ett 
 
 ## 9. JSON Schema & Validering
 
-Mallarna valideras mot det officiella schemat i [`config/schemas/template.schema.json`](file:///C:/git/templatebuilder/config/schemas/template.schema.json). I valfri JSON-editor (t.ex. VS Code) kan du lägga till överst i filen:
+Mallarna valideras mot det gemensamma schemat i [`frontend/report/config/schemas/template.schema.json`](../../report/config/schemas/template.schema.json). I valfri JSON-editor (t.ex. VS Code) kan du lägga till överst i filen:
 
 ```json
 {
@@ -235,15 +233,16 @@ Valfritt block på mallnivå (redigeras under mallinställningarna i templatebui
 | `logoUrl` | tom (standardikon) | Logotyp i sidhuvudet. Relativ sökväg, `https://` eller `data:image/…;base64`. Andra värden ignoreras |
 | `accentColor` | tom (temats färg) | Accentfärg som hex, `#rgb` eller `#rrggbb` |
 | `printTitle` / `printSubtitle` | `Rapport` / tom | Utskriftshuvud (PDF/A4) |
+| `entityParam` / `entityLabel` | `"fastighet"` / `"Fastighet"` | URL-/API-parameter och visningsetikett (t.ex. `"plan"` / `"Detaljplan"` för andra företeelser) |
 | `startView` | `"list"` | `list` eller `tabs` |
-| `quickFacts` | `[]` | Snabbfakta i sidopanelen: `{ title, expression, showIf?, copyable? }` |
+| `quickFacts` | `[]` | Snabbfakta högst upp i rapporten (döljs automatiskt om listan är tom): `{ title, expression, showIf?, copyable? }` |
 | `exports` | `[]` | Exportknappar: `{ service, title, showIf?, groups? }` |
 
-**Snabbfakta:** `expression` är ett mallutryck över tjänsternas data, t.ex. `{{kulprog.byggnader.length}} st`. `{{fastighet}}` är vald fastighet. Faktan döljs om värdet är tomt eller `showIf` inte stämmer. `copyable: true` ger kopiera-vid-klick.
+**Snabbfakta:** `expression` är ett malluttryck över tjänsternas data, t.ex. `{{byggnad.features.length}} st`. `{{fastighet}}` är vald fastighet. Faktan döljs om värdet är tomt eller `showIf` inte stämmer. `copyable: true` ger kopiera-vid-klick.
 
 **Exportknappar:** knappen läggs i sektionen vars `service` matchar och anropar `exportUrl` + tjänstens namn (ställs in i `config/report.js` tillsammans med `profileUrl`). Utan `groups` visas den för alla; med `groups` krävs att användarens profil innehåller minst en av grupperna.
 
-`pageLayout`, `defaultStyle` och `defaultDisposition` på mallnivå är rapportens standard. URL-parametrarna `?macro=`, `?style=`, `?disposition=` och `?layout=` vinner över mallen.
+URL-parametern `?layout=tabs` eller `?layout=list` vinner över mallens `startView`.
 
 ## Fältnycklar för text och HTML
 
@@ -296,7 +295,7 @@ Allt är valfritt. Utan inställningar visas OpenStreetMap i EPSG:3006. Syntaxen
 Ett kartblock väljer bakgrund med `baseLayer` (id, annars `background`) och lägger till egna överlägg med `overlays`:
 
 ```json
-{ "type": "map", "baseLayer": "osm", "overlays": ["drottningblanka"] }
+{ "type": "map", "baseLayer": "osm", "overlays": ["gransar"] }
 ```
 
 Lagerväljaren visas bara när det finns fler än en bakgrund. Ogiltiga källor och lager hoppas över (rapporten) respektive markeras röda och sparas inte (buildern).
@@ -330,11 +329,11 @@ Med `oidc: {}` (utveckling) startar rapporten direkt utan token. Fyll i `oidc` (
 ### Byggaren: moduler och förhandsvisning
 
 - **`$ref`-sektioner** (`{ "$ref": "sections/x.json" }`) läses in från `config/` när mallen importeras och kan redigeras som vanliga sektioner. Exporten behåller `$ref`. Ändras innehållet märks sektionen "ändrad"; spara då modulfilen med **Spara Modul** och ersätt filen. Kan filen inte läsas visas sektionen som en tom platshållare med sin `$ref` bevarad.
-- **Förhandsvisningen** är den riktiga rapporten (`index.html?preview=1`) i en iframe och får mallen och mockdata från buildern. Allt som rapporten visar syns alltså som i drift.
+- **Förhandsvisningen** är den riktiga rapporten (`../report/index.html?preview=1`) i en iframe och får mallen och mockdata från buildern. Allt som rapporten visar syns alltså som i drift.
 
 ### Fälttyper och exempel
 
-Se **`docs/examples/fieldtypes.json`** för en komplett exempelmall med data. Öppna `index.html?demo=fieldtypes` för att se den i rapporten (ingen backend behövs), eller importera `template` i byggaren. Alla fältinställningar nedan finns i buildern (⚙️ på fältet).
+Se **`frontend/report/docs/examples/fieldtypes.json`** för en komplett exempelmall med data. Öppna `index.html?demo=fieldtypes` för att se den i rapporten (ingen backend behövs), eller importera `template` i byggaren. Alla fältinställningar nedan finns i buildern via kugghjulet på respektive fält.
 
 | Vill du visa | Använd | Exempel |
 |---|---|---|
@@ -363,7 +362,7 @@ npm run validate:config -- --strict      # varningar ger också felkod
 npm run validate:config -- --all         # alla ställen i stället för några exempel
 ```
 
-Verktyget (`tools/validate-config.js`) kontrollerar mallar (`{ "default": { sections } }`) och sektionsfiler mot `config/schemas/template.schema.json`:
+Verktyget (`tools/validate-config.js`) kontrollerar mallar (`{ "default": { sections } }`) och sektionsfiler mot `../report/config/schemas/template.schema.json`:
 
 - **fel**: fel typ, ogiltigt värde (t.ex. `arrayLayout: "cards"`), `$ref`-fil som saknas, ogiltig JSON.
 - **varning**: okänd parameter, med förslag på närmaste giltiga namn ("Menade du `tableLayout`?"). Okända parametrar ignoreras av rapporten, så de är oftast överblivet eller felstavat.
@@ -372,12 +371,12 @@ Block i `fields` (karta, galleri, KPI, text) får både gruppens parametrar och 
 
 ### Namngivning: `title` överallt
 
-Allt som visas som text för användaren heter `title`: sektioner, grupper, fält, KPI-kort, kartlager, snabbfakta och exportknappar. `showTitle` döljer titeln (för grupper, och för fält där värdet då tar hela radens bredd). Tidigare `label`/`showLabel` migreras med `node tools/migrate-title.js` (visar vad som ändras; `--write` skriver och sparar en `.bak`-kopia).
+Allt som visas som text för användaren heter `title`: sektioner, grupper, fält, KPI-kort, kartlager, snabbfakta och exportknappar. `showTitle` döljer titeln (för grupper, och för fält där värdet då tar hela radens bredd).
 
 ### Byggaren i korthet
 
 - **Överst:** flikarna *Bygg*, *Med förhandsvisning* och *JSON*, status (giltig mall, sparad), ångra/gör om, *Importera*, *Ladda ner* och `⋯` (ljust/mörkt läge, återställ standardmall).
-- **Mall:** namnet och *Mallinställningar* med flikar för *Utseende* (layout, stil, rubriker, logga, färg), *Rapport* (startläge, sidofilter, utskrift), *Kartor*, *Snabbfakta* och *Export*.
-- **Sektioner och grupper:** titeln, *Inställningar* (vanliga val överst, övrigt under *Avancerat*) och `⋯` (flytta, duplicera, spara som modul, ta bort). I en grupp lägger du till undergrupper, beräknade fält, text, karta, galleri och nyckeltal med **+ Lägg till**, och drar in egenskaper från trädet till vänster.
-- **Fält:** titel, ⚙️ för alla fältinställningar (visas bara när de är relevanta, t.ex. länkmall när *Visa som = Länk*).
+- **Mall:** namnet och *Mallinställningar* med flikar för *Utseende* (rubriker, logga, färg), *Rapport* (startläge, sidofilter, utskrift, objektparameter/etikett), *Kartor*, *Snabbfakta* och *Export*.
+- **Sektioner och grupper:** titeln, *Inställningar* (vanliga val överst, övrigt under *Avancerat* – bara relevanta val visas) och `⋯` (flytta, duplicera, spara som modul, ta bort). I en grupp lägger du till undergrupper, beräknade fält, text, karta, galleri och nyckeltal med **+ Lägg till**, och drar in egenskaper från trädet till vänster.
+- **Fält:** titel samt kugghjulsknappen för fältinställningar (hopfälld som standard; visar bara relevanta val, t.ex. länkmall när *Visa som = Länk*).
 

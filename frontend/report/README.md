@@ -31,7 +31,8 @@ Stinget Report är en fristående webbklient (vanilla ES-moduler, ingen byggproc
 | URL-parameter | Beskrivning | Exempel |
 | :--- | :--- | :--- |
 | `?fastighet=<id>` | Fastighets-UUID, beteckning eller FNR (eller valfri `entityParam` definierad i mallen). | `?fastighet=00000000-0000-0000-0000-000000000000` |
-| `?template=<namn>` | Väljer mall i `config/templates.json` (standard: `default`). | `?template=dev&fastighet=...` |
+| `?template=<namn>` | Väljer mall i `config/templates.json` (standard: `default`). | `?template=detaljplan&plan=DP-123` |
+| `?layout=<läge>` | Överstyr startläget: `list` (alla sektioner i följd) eller `tabs` (en sektion i taget). | `?layout=tabs` |
 | `?demo=<namn>` | Laddar statiskt exempel från `docs/examples/<namn>.json` utan backend/OIDC. | `?demo=demo` |
 | `?preview` | Förhandsvisningsläge som tar emot `{ type: 'preview', template, data }` via `postMessage`. | `?preview` |
 
