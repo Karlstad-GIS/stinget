@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://stinget.se/schemas/template.schema.json",
+  "$id": "https://example.com/schemas/template.schema.json",
   "title": "Stinget Template Configuration Schema",
   "description": "Formellt schema och manifest för Stinget fastighetsrapport-mallar och TemplateBuilder.",
   "type": "object",

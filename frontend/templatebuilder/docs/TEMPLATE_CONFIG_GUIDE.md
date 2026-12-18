@@ -203,7 +203,7 @@ Fält i listan `"fields"` kan anges antingen som en enkel sträng eller som ett 
   "type": "gallery",
   "key": "bilder",
   "srcKey": "sokvag",
-  "urlPrefix": "https://media.stinget.se/arkiv/"
+  "urlPrefix": "https://media.example.com/arkiv/"
 }
 ```
 

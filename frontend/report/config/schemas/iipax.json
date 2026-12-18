@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://stinget.se/schemas/iipax.response.schema.json",
+  "$id": "https://example.com/schemas/iipax.response.schema.json",
   "title": "Arkivhandlingar",
   "description": "Svaret från tjänsten 'iipax' (ärenden och handlingar ur iipax archive för en fastighet). Följer samma konvention som övriga tjänster: ett objekt med tjänstenamnet som nyckel, status, source, records och antal_*. Inga interna arkiv-Id:n exponeras; nedladdning sker via signerade länkar mot backend.",
   "type": "object",
